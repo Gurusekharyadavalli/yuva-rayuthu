@@ -1,0 +1,3296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YuvaRithu – Farm Fresh Organic Rice</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Josefin+Sans:wght@300;400;600&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+/* ============================
+   CSS VARIABLES & RESET
+   ============================ */
+:root {
+  --green-dark: #1a3a1f;
+  --green-mid: #2d6a35;
+  --green-light: #4caf50;
+  --gold: #c9a84c;
+  --gold-light: #f0d080;
+  --cream: #faf6ee;
+  --earth: #8b5e3c;
+  --earth-light: #d4a574;
+  --white: #ffffff;
+  --text-dark: #1a1a1a;
+  --text-muted: #6b6b6b;
+  --shadow: 0 8px 40px rgba(0,0,0,0.15);
+  --radius: 16px;
+  --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Josefin Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+/* ============================
+   NAVBAR
+   ============================ */
+#navbar {
+  position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+  padding: 0 2rem;
+  background: rgba(26, 58, 31, 0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--gold);
+  transition: var(--transition);
+}
+
+.nav-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 72px;
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 12px; text-decoration: none;
+}
+
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+}
+
+.nav-logo-text {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 900;
+  color: var(--white); letter-spacing: 1px;
+}
+
+.nav-logo-text span { color: var(--gold); }
+
+.nav-links {
+  display: flex; align-items: center; gap: 0; list-style: none;
+}
+
+.nav-links a {
+  display: block; padding: 10px 16px;
+  color: rgba(255,255,255,0.85);
+  text-decoration: none; font-size: 0.78rem;
+  letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600;
+  position: relative; transition: var(--transition);
+}
+
+.nav-links a::after {
+  content: ''; position: absolute; bottom: 4px; left: 50%; transform: translateX(-50%);
+  width: 0; height: 2px; background: var(--gold);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--gold-light); }
+.nav-links a:hover::after { width: 60%; }
+.nav-links a.active { color: var(--gold); }
+.nav-links a.active::after { width: 60%; }
+
+.nav-cart-btn {
+  background: var(--gold); color: var(--green-dark);
+  border: none; border-radius: 50px; padding: 8px 20px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 1px;
+  cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.nav-cart-btn:hover { background: var(--gold-light); transform: scale(1.05); }
+
+.cart-count {
+  background: var(--green-dark); color: var(--white);
+  border-radius: 50%; width: 20px; height: 20px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.7rem; font-weight: 700;
+}
+
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 4px;
+}
+
+.hamburger span {
+  display: block; width: 26px; height: 2px;
+  background: var(--white); border-radius: 2px;
+  transition: var(--transition);
+}
+
+/* ============================
+   PAGES SYSTEM
+   ============================ */
+.page { display: none; min-height: 100vh; padding-top: 72px; }
+.page.active { display: block; }
+
+/* ============================
+   HOME – HERO SLIDER
+   ============================ */
+.hero-slider {
+  position: relative; height: 100vh; overflow: hidden;
+}
+
+.slide {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: center;
+  opacity: 0; transition: opacity 1.2s ease;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.slide.active { opacity: 1; }
+
+/* Rice field SVG backgrounds as inline CSS gradients (no external images needed) */
+.slide-1 { background: linear-gradient(135deg, #1a4a22 0%, #2d6a35 30%, #4a8a4a 60%, #c9a84c 100%); }
+.slide-2 { background: linear-gradient(135deg, #0d2b10 0%, #1a5a20 40%, #3a7a3a 70%, #8b5e3c 100%); }
+.slide-3 { background: linear-gradient(135deg, #2a5a10 0%, #4a8a20 50%, #c9a84c 80%, #1a3a1f 100%); }
+.slide-4 { background: linear-gradient(135deg, #1a3010 0%, #3a6a20 40%, #6aaa30 70%, #c9a84c 100%); }
+
+/* Decorative rice field overlay for each slide */
+.slide::before {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(ellipse at center bottom, rgba(0,0,0,0.5) 0%, transparent 70%);
+}
+
+.slide-svg {
+  position: absolute; bottom: 0; left: 0; width: 100%; height: 60%;
+  opacity: 0.2;
+}
+
+.slide-content {
+  position: relative; z-index: 2; text-align: center;
+  color: white; padding: 2rem;
+  animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.slide-badge {
+  display: inline-block;
+  background: var(--gold); color: var(--green-dark);
+  padding: 6px 20px; border-radius: 50px;
+  font-size: 0.72rem; letter-spacing: 3px; font-weight: 700;
+  text-transform: uppercase; margin-bottom: 1.5rem;
+}
+
+.slide-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 7vw, 5.5rem);
+  font-weight: 900; line-height: 1.1;
+  text-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  margin-bottom: 1rem;
+}
+
+.slide-subtitle {
+  font-family: 'Lora', serif;
+  font-size: clamp(1rem, 2.5vw, 1.4rem);
+  opacity: 0.9; font-style: italic;
+  margin-bottom: 2rem;
+}
+
+.slide-cta {
+  display: inline-flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+}
+
+.btn-primary {
+  background: var(--gold); color: var(--green-dark);
+  border: none; border-radius: 50px;
+  padding: 14px 36px; font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer;
+  transition: var(--transition); text-decoration: none;
+  display: inline-block;
+}
+
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+
+.btn-outline {
+  background: transparent; color: var(--white);
+  border: 2px solid var(--white); border-radius: 50px;
+  padding: 14px 36px; font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer;
+  transition: var(--transition); text-decoration: none;
+  display: inline-block;
+}
+
+.btn-outline:hover { background: rgba(255,255,255,0.15); transform: translateY(-3px); }
+
+.slider-controls {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px; z-index: 10;
+}
+
+.slider-dot {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: rgba(255,255,255,0.4); cursor: pointer;
+  transition: var(--transition); border: 2px solid transparent;
+}
+
+.slider-dot.active { background: var(--gold); border-color: var(--white); transform: scale(1.3); }
+
+.slider-arrows {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 100%; display: flex; justify-content: space-between;
+  padding: 0 2rem; z-index: 10;
+}
+
+.slider-arrow {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: rgba(255,255,255,0.15); backdrop-filter: blur(8px);
+  border: 2px solid rgba(255,255,255,0.3); color: white;
+  font-size: 1.4rem; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.slider-arrow:hover { background: var(--gold); border-color: var(--gold); color: var(--green-dark); }
+
+/* Scroll indicator */
+.scroll-indicator {
+  position: absolute; bottom: 5rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  color: rgba(255,255,255,0.7); z-index: 10;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-10px); }
+}
+
+.scroll-indicator span { font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; }
+.scroll-indicator-line {
+  width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+}
+
+/* ============================
+   HOME SECTIONS
+   ============================ */
+.section {
+  padding: 6rem 2rem;
+  max-width: 1300px; margin: 0 auto;
+}
+
+.section-label {
+  display: inline-block;
+  color: var(--gold); font-size: 0.75rem;
+  letter-spacing: 4px; font-weight: 700; text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-weight: 900; line-height: 1.2;
+  color: var(--green-dark); margin-bottom: 1.5rem;
+}
+
+.section-desc {
+  font-family: 'Lora', serif;
+  font-size: 1.05rem; color: var(--text-muted);
+  line-height: 1.8; max-width: 620px;
+}
+
+/* Why Choose Us */
+.why-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 2rem; margin-top: 4rem;
+}
+
+.why-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 2.5rem 2rem;
+  border: 1px solid rgba(201,168,76,0.2);
+  transition: var(--transition);
+  position: relative; overflow: hidden;
+}
+
+.why-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--green-light));
+}
+
+.why-card:hover { transform: translateY(-8px); box-shadow: var(--shadow); }
+
+.why-icon {
+  font-size: 2.5rem; margin-bottom: 1rem;
+  display: block;
+}
+
+.why-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; color: var(--green-dark);
+  margin-bottom: 0.75rem; font-weight: 700;
+}
+
+.why-card p {
+  font-family: 'Lora', serif;
+  color: var(--text-muted); line-height: 1.7; font-size: 0.95rem;
+}
+
+/* Stats bar */
+.stats-bar {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  padding: 4rem 2rem;
+  margin: 0; overflow: hidden;
+  position: relative;
+}
+
+.stats-bar::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.stats-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 2rem; text-align: center;
+}
+
+.stat-item { position: relative; z-index: 1; }
+
+.stat-number {
+  font-family: 'Playfair Display', serif;
+  font-size: 3rem; font-weight: 900; color: var(--gold);
+  display: block; line-height: 1;
+}
+
+.stat-label {
+  color: rgba(255,255,255,0.8); font-size: 0.8rem;
+  letter-spacing: 2px; text-transform: uppercase; margin-top: 0.5rem;
+}
+
+/* Featured Products on Home */
+.featured-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem; margin-top: 3rem;
+}
+
+/* ============================
+   ABOUT PAGE
+   ============================ */
+.about-hero {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+  padding: 6rem 2rem 4rem;
+  text-align: center; position: relative; overflow: hidden;
+}
+
+.about-hero::before {
+  content: '🌾'; position: absolute;
+  font-size: 20rem; opacity: 0.04;
+  top: -4rem; right: -4rem;
+}
+
+.about-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  color: var(--white); font-weight: 900; margin-bottom: 1rem;
+}
+
+.about-hero p {
+  font-family: 'Lora', serif;
+  color: rgba(255,255,255,0.8); max-width: 600px; margin: 0 auto;
+  font-size: 1.1rem; line-height: 1.8; font-style: italic;
+}
+
+.about-story {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 5rem; align-items: center;
+  max-width: 1300px; margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.about-image-block {
+  position: relative;
+}
+
+.about-img-main {
+  width: 100%; border-radius: 20px;
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  height: 420px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem; box-shadow: var(--shadow);
+}
+
+.about-img-badge {
+  position: absolute; bottom: -20px; right: -20px;
+  background: var(--gold); border-radius: 50%;
+  width: 120px; height: 120px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  box-shadow: var(--shadow);
+  font-family: 'Playfair Display', serif;
+}
+
+.about-img-badge span:first-child {
+  font-size: 1.8rem; font-weight: 900; color: var(--green-dark); line-height: 1;
+}
+
+.about-img-badge span:last-child {
+  font-size: 0.65rem; color: var(--green-dark); letter-spacing: 2px; text-transform: uppercase;
+}
+
+.about-values {
+  background: var(--white); border-radius: var(--radius);
+  padding: 2rem; margin-top: 2rem; border-left: 4px solid var(--gold);
+}
+
+.about-values h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark); margin-bottom: 1rem; font-size: 1.2rem;
+}
+
+.value-list { list-style: none; }
+
+.value-list li {
+  padding: 8px 0;
+  display: flex; align-items: center; gap: 12px;
+  color: var(--text-muted); font-family: 'Lora', serif;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.value-list li:last-child { border-bottom: none; }
+.value-list li::before { content: '✓'; color: var(--green-light); font-weight: 700; }
+
+/* Team section */
+.team-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem; margin-top: 3rem;
+}
+
+.team-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 2rem; text-align: center;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+  transition: var(--transition);
+}
+
+.team-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+.team-avatar {
+  width: 90px; height: 90px; border-radius: 50%;
+  margin: 0 auto 1rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+}
+
+.team-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark); margin-bottom: 0.25rem;
+}
+
+.team-card p { color: var(--gold); font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase; }
+
+/* ============================
+   ORGANIC PROCESS PAGE — CARD SYSTEM
+   ============================ */
+
+/* Hero */
+.process-hero {
+  background: linear-gradient(135deg, #0d2010 0%, #1a3a1f 40%, #2d6a35 75%, #3a7a40 100%);
+  padding: 7rem 2rem 5rem; text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.process-hero::before {
+  content: '🌾'; position: absolute;
+  font-size: 28rem; opacity: 0.03;
+  top: -6rem; right: -4rem; pointer-events: none;
+  line-height: 1;
+}
+
+.process-hero::after {
+  content: ''; position: absolute;
+  bottom: 0; left: 0; right: 0; height: 80px;
+  background: linear-gradient(to top, var(--cream), transparent);
+}
+
+.process-hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201,168,76,0.15);
+  border: 1px solid rgba(201,168,76,0.4);
+  color: var(--gold-light); padding: 7px 22px;
+  border-radius: 50px; font-size: 0.72rem;
+  letter-spacing: 3px; font-weight: 700;
+  text-transform: uppercase; margin-bottom: 1.75rem;
+}
+
+.process-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+  color: var(--white); font-weight: 900;
+  line-height: 1.15; margin-bottom: 1.25rem;
+}
+
+.process-hero h1 span { color: var(--gold); }
+
+.process-hero p {
+  font-family: 'Lora', serif;
+  color: rgba(255,255,255,0.78); max-width: 620px;
+  margin: 0 auto 2.5rem; font-size: 1.08rem;
+  line-height: 1.85; font-style: italic;
+}
+
+/* Progress Strip */
+.process-progress-strip {
+  background: var(--white);
+  border-bottom: 2px solid rgba(201,168,76,0.2);
+  padding: 0 2rem;
+  position: sticky; top: 72px; z-index: 100;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+}
+
+.process-progress-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; align-items: center;
+  justify-content: space-between; height: 60px; gap: 1.5rem;
+}
+
+.progress-label {
+  font-size: 0.72rem; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text-muted);
+  font-weight: 700; white-space: nowrap; flex-shrink: 0;
+}
+
+.progress-label span { color: var(--green-mid); font-size: 1rem; font-weight: 900; }
+
+.progress-track {
+  flex: 1; height: 6px; background: rgba(0,0,0,0.07);
+  border-radius: 6px; overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, var(--green-dark), var(--gold));
+  transition: width 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+  width: 5%;
+}
+
+/* Jump Grid */
+.process-jump-wrap {
+  background: var(--cream);
+  border-bottom: 1px solid rgba(201,168,76,0.15);
+  padding: 0 2rem;
+}
+
+.process-jump-inner {
+  max-width: 1200px; margin: 0 auto;
+  display: flex; gap: 6px; flex-wrap: wrap;
+  padding: 1rem 0;
+}
+
+.jump-chip {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--white); border: 2px solid rgba(0,0,0,0.1);
+  font-size: 0.72rem; font-weight: 700; color: var(--text-muted);
+  cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.jump-chip:hover {
+  border-color: var(--gold); color: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+.jump-chip.pj-active {
+  background: var(--green-dark); border-color: var(--green-dark);
+  color: var(--white); transform: scale(1.15);
+  box-shadow: 0 4px 12px rgba(26,58,31,0.35);
+}
+
+.jump-chip.pj-done {
+  background: rgba(76,175,80,0.12);
+  border-color: rgba(76,175,80,0.4); color: var(--green-mid);
+}
+
+/* Card Stage */
+.process-stage {
+  max-width: 1100px; margin: 0 auto;
+  padding: 3.5rem 2rem 5rem;
+}
+
+/* The Card */
+.pstep-card {
+  background: var(--white);
+  border-radius: 24px;
+  border: 1px solid rgba(201,168,76,0.18);
+  box-shadow: 0 6px 40px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: none;
+  animation: pcardSlide 0.42s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+
+.pstep-card.pc-active { display: block; }
+
+@keyframes pcardSlide {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Card Header band */
+.pc-header {
+  background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 100%);
+  padding: 1.5rem 2rem;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 1rem;
+}
+
+.pc-header-left { display: flex; align-items: center; gap: 1rem; flex: 1; }
+
+.pc-step-orb {
+  width: 56px; height: 56px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  flex-shrink: 0; box-shadow: 0 4px 16px rgba(201,168,76,0.5);
+}
+
+.pc-step-num {
+  font-size: 1.1rem; font-weight: 900;
+  color: var(--green-dark); line-height: 1;
+}
+
+.pc-step-of {
+  font-size: 0.52rem; color: var(--green-dark);
+  opacity: 0.7; letter-spacing: 1px;
+}
+
+.pc-title-group {}
+
+.pc-phase {
+  font-size: 0.65rem; letter-spacing: 3px;
+  text-transform: uppercase; color: var(--gold-light);
+  font-weight: 700; margin-bottom: 3px;
+}
+
+.pc-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  color: var(--white); font-weight: 900;
+  line-height: 1.2;
+}
+
+/* Card Body — grid layout */
+.pc-body {
+  display: grid;
+  grid-template-columns: 130px 1fr 130px;
+  grid-template-rows: auto auto;
+  gap: 0;
+}
+
+/* Top-right image */
+.pc-img-tr {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  display: flex; align-items: stretch;
+}
+
+.pc-img-fill {
+  width: 100%; display: flex;
+  align-items: center; justify-content: center;
+  font-size: 4rem;
+}
+
+/* Bottom-left image */
+.pc-img-bl {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  display: flex; align-items: stretch;
+}
+
+/* Text center */
+.pc-text-area {
+  grid-column: 2;
+  grid-row: 1;
+  padding: 2rem 2rem 1.25rem;
+}
+
+.pc-desc {
+  font-family: 'Lora', serif;
+  color: var(--text-muted); font-size: 1rem;
+  line-height: 1.9;
+}
+
+/* Tags row */
+.pc-tags-row {
+  grid-column: 2;
+  grid-row: 2;
+  padding: 0 2rem 2rem;
+  display: flex; flex-wrap: wrap; gap: 8px;
+}
+
+.pc-tag {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 5px 16px; border-radius: 50px;
+  font-size: 0.7rem; letter-spacing: 1.5px;
+  font-weight: 700; text-transform: uppercase;
+  border: 1.5px solid; white-space: nowrap;
+}
+
+.pc-tag-green {
+  background: rgba(76,175,80,0.1);
+  color: var(--green-mid);
+  border-color: rgba(76,175,80,0.35);
+}
+
+.pc-tag-gold {
+  background: rgba(201,168,76,0.1);
+  color: #8b6914;
+  border-color: rgba(201,168,76,0.4);
+}
+
+.pc-tag-earth {
+  background: rgba(139,94,60,0.1);
+  color: var(--earth);
+  border-color: rgba(139,94,60,0.35);
+}
+
+/* Card Footer — navigation */
+.pc-footer {
+  background: var(--cream);
+  border-top: 1px solid rgba(201,168,76,0.15);
+  padding: 1.25rem 2rem;
+  display: flex; align-items: center;
+  justify-content: space-between; gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.pc-nav-btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 11px 28px; border-radius: 50px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 1.5px; text-transform: uppercase;
+  cursor: pointer; transition: var(--transition);
+  border: 2px solid;
+}
+
+.pc-nav-prev {
+  background: transparent;
+  color: var(--green-dark);
+  border-color: rgba(26,58,31,0.25);
+}
+
+.pc-nav-prev:hover {
+  background: var(--green-dark);
+  color: var(--white);
+  border-color: var(--green-dark);
+}
+
+.pc-nav-prev:disabled {
+  opacity: 0.3; cursor: not-allowed;
+  pointer-events: none;
+}
+
+.pc-nav-next {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  color: var(--white); border-color: transparent;
+}
+
+.pc-nav-next:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--green-dark);
+}
+
+.pc-nav-next:disabled {
+  background: linear-gradient(135deg, #aaa, #ccc);
+  cursor: not-allowed; pointer-events: none;
+}
+
+.pc-dots {
+  display: flex; gap: 6px; flex-wrap: wrap;
+  justify-content: center;
+}
+
+.pc-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(0,0,0,0.15); cursor: pointer;
+  transition: var(--transition);
+}
+
+.pc-dot.pd-active {
+  background: var(--gold);
+  width: 22px; border-radius: 4px;
+}
+
+.pc-dot.pd-done { background: rgba(76,175,80,0.5); }
+
+/* Keyboard hint */
+.pc-kbd-hint {
+  text-align: center; margin-top: 1.25rem;
+  font-size: 0.72rem; color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.kbd {
+  display: inline-block;
+  background: var(--white); border: 1px solid rgba(0,0,0,0.15);
+  border-radius: 5px; padding: 1px 7px;
+  font-size: 0.7rem; color: var(--text-dark);
+  box-shadow: 0 2px 0 rgba(0,0,0,0.12);
+}
+
+/* Quick-overview panel */
+.process-overview-toggle {
+  text-align: center; margin: 2rem auto 0;
+}
+
+.overview-btn {
+  background: transparent;
+  border: 2px solid rgba(26,58,31,0.2);
+  border-radius: 50px; padding: 10px 28px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 2px; text-transform: uppercase;
+  color: var(--green-dark); cursor: pointer;
+  transition: var(--transition);
+  display: inline-flex; align-items: center; gap: 8px;
+}
+
+.overview-btn:hover {
+  background: var(--green-dark); color: var(--white);
+  border-color: var(--green-dark);
+}
+
+.overview-grid {
+  display: none;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 10px; margin-top: 1.5rem;
+}
+
+.overview-grid.ov-open { display: grid; }
+
+.ov-tile {
+  background: var(--white);
+  border: 1.5px solid rgba(0,0,0,0.08);
+  border-radius: var(--radius); padding: 1rem;
+  display: flex; align-items: flex-start; gap: 10px;
+  cursor: pointer; transition: var(--transition);
+}
+
+.ov-tile:hover {
+  border-color: var(--gold);
+  box-shadow: 0 4px 16px rgba(201,168,76,0.2);
+  transform: translateY(-3px);
+}
+
+.ov-tile.ot-active {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.ov-tile.ot-done {
+  background: rgba(76,175,80,0.06);
+  border-color: rgba(76,175,80,0.3);
+}
+
+.ov-num {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(201,168,76,0.15);
+  font-size: 0.72rem; font-weight: 900;
+  color: var(--green-dark); display: flex;
+  align-items: center; justify-content: center; flex-shrink: 0;
+}
+
+.ov-tile.ot-active .ov-num {
+  background: var(--gold); color: var(--green-dark);
+}
+
+.ov-tile.ot-done .ov-num {
+  background: rgba(76,175,80,0.2); color: var(--green-mid);
+}
+
+.ov-name {
+  font-size: 0.8rem; color: var(--text-dark);
+  line-height: 1.35; font-weight: 600;
+}
+
+.ov-tile.ot-active .ov-name { color: var(--white); }
+.ov-tile.ot-done .ov-name { color: var(--green-mid); }
+
+.ov-emoji { font-size: 0.9rem; margin-top: 1px; }
+
+/* Responsive overrides for process cards */
+@media (max-width: 900px) {
+  .pc-body {
+    grid-template-columns: 100px 1fr 100px;
+  }
+  .pc-img-fill { font-size: 3rem; }
+}
+
+@media (max-width: 650px) {
+  .pc-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto auto;
+  }
+  .pc-img-tr {
+    grid-column: 1; grid-row: 1;
+    height: 140px;
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .pc-img-bl {
+    grid-column: 1; grid-row: 4;
+    height: 120px;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .pc-text-area { grid-column: 1; grid-row: 2; padding: 1.5rem 1.25rem 1rem; }
+  .pc-tags-row  { grid-column: 1; grid-row: 3; padding: 0 1.25rem 1.5rem; }
+  .pc-header { padding: 1.25rem; }
+  .pc-title { font-size: 1.15rem; }
+  .pc-step-orb { width: 46px; height: 46px; }
+  .pc-footer { padding: 1rem 1.25rem; flex-wrap: wrap; gap: 0.75rem; }
+  .pc-nav-btn { padding: 10px 20px; font-size: 0.72rem; }
+  .pc-dots { display: none; }
+  .process-jump-inner { gap: 5px; }
+  .jump-chip { width: 32px; height: 32px; font-size: 0.65rem; }
+}
+
+/* ============================
+   PRODUCTS PAGE
+   ============================ */
+.products-hero {
+  background: linear-gradient(135deg, var(--green-dark), var(--earth));
+  padding: 5rem 2rem 3rem; text-align: center;
+}
+
+.products-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--white); font-weight: 900; margin-bottom: 0.75rem;
+}
+
+.products-hero p {
+  font-family: 'Lora', serif;
+  color: rgba(255,255,255,0.8); font-style: italic; font-size: 1rem;
+}
+
+.products-section {
+  max-width: 1300px; margin: 0 auto;
+  padding: 4rem 2rem;
+}
+
+.products-filter {
+  display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 3rem;
+  justify-content: center;
+}
+
+.filter-btn {
+  background: var(--white); color: var(--green-dark);
+  border: 2px solid rgba(45,106,53,0.2);
+  border-radius: 50px; padding: 8px 24px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.78rem; letter-spacing: 1.5px; font-weight: 600;
+  text-transform: uppercase; cursor: pointer; transition: var(--transition);
+}
+
+.filter-btn:hover, .filter-btn.active {
+  background: var(--green-dark); color: var(--white);
+  border-color: var(--green-dark);
+}
+
+.products-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.product-card {
+  background: var(--white); border-radius: var(--radius);
+  overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  transition: var(--transition); position: relative;
+  border: 1px solid rgba(201,168,76,0.12);
+}
+
+.product-card:hover { transform: translateY(-10px); box-shadow: var(--shadow); }
+
+.product-img {
+  height: 220px; position: relative; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 5rem;
+}
+
+.product-badge {
+  position: absolute; top: 14px; left: 14px;
+  background: var(--gold); color: var(--green-dark);
+  padding: 4px 14px; border-radius: 50px;
+  font-size: 0.68rem; letter-spacing: 1.5px; font-weight: 700;
+  text-transform: uppercase;
+}
+
+.product-info { padding: 1.5rem; }
+
+.product-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; color: var(--green-dark); margin-bottom: 0.5rem;
+}
+
+.product-desc {
+  font-family: 'Lora', serif;
+  color: var(--text-muted); font-size: 0.88rem; line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.product-meta {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.product-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; color: var(--green-dark); font-weight: 700;
+}
+
+.product-price span {
+  font-size: 0.75rem; color: var(--text-muted);
+  font-family: 'Josefin Sans', sans-serif; font-weight: 400;
+}
+
+.product-weight {
+  background: rgba(76,175,80,0.1); color: var(--green-mid);
+  padding: 4px 12px; border-radius: 50px;
+  font-size: 0.72rem; letter-spacing: 1px; font-weight: 600;
+}
+
+.qty-control {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 1rem;
+}
+
+.qty-btn {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--cream); border: 1px solid rgba(0,0,0,0.1);
+  font-size: 1rem; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.qty-btn:hover { background: var(--green-dark); color: var(--white); }
+.qty-num { font-weight: 700; font-size: 1rem; min-width: 24px; text-align: center; }
+
+.add-to-cart-btn {
+  width: 100%; background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  color: var(--white); border: none; border-radius: 50px;
+  padding: 12px; font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+
+.add-to-cart-btn:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--green-dark); transform: scale(1.02);
+}
+
+.add-to-cart-btn.added { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--green-dark); }
+
+/* ============================
+   GALLERY PAGE
+   ============================ */
+.gallery-hero {
+  background: linear-gradient(135deg, var(--green-dark), #0d2b10);
+  padding: 5rem 2rem 3rem; text-align: center;
+}
+
+.gallery-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--white); font-weight: 900; margin-bottom: 0.75rem;
+}
+
+.gallery-hero p {
+  font-family: 'Lora', serif;
+  color: rgba(255,255,255,0.8); font-style: italic;
+}
+
+.gallery-section {
+  max-width: 1300px; margin: 0 auto; padding: 4rem 2rem;
+}
+
+.gallery-tabs {
+  display: flex; gap: 12px; margin-bottom: 3rem; justify-content: center;
+}
+
+.gallery-tab {
+  background: var(--white); color: var(--green-dark);
+  border: 2px solid rgba(45,106,53,0.2);
+  border-radius: 50px; padding: 8px 24px;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.78rem; letter-spacing: 1.5px; font-weight: 600;
+  text-transform: uppercase; cursor: pointer; transition: var(--transition);
+}
+
+.gallery-tab.active, .gallery-tab:hover {
+  background: var(--green-dark); color: var(--white);
+  border-color: var(--green-dark);
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+.gallery-item {
+  border-radius: var(--radius); overflow: hidden;
+  position: relative; cursor: pointer;
+  transition: var(--transition);
+  background: var(--white);
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+.gallery-item:hover { transform: scale(1.03); box-shadow: var(--shadow); }
+
+.gallery-item:nth-child(3n+1) { grid-row: span 1; }
+.gallery-item:nth-child(5) { grid-column: span 2; }
+
+.gallery-thumb {
+  height: 220px; display: flex; align-items: center;
+  justify-content: center; font-size: 4rem;
+  position: relative; overflow: hidden;
+}
+
+.gallery-overlay {
+  position: absolute; inset: 0;
+  background: rgba(26,58,31,0.85);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: var(--transition);
+}
+
+.gallery-item:hover .gallery-overlay { opacity: 1; }
+
+.gallery-overlay-text {
+  color: var(--white); text-align: center;
+  font-family: 'Josefin Sans', sans-serif; font-size: 0.8rem; letter-spacing: 2px;
+}
+
+.gallery-caption {
+  padding: 1rem 1.25rem;
+  font-family: 'Lora', serif;
+  color: var(--text-muted); font-size: 0.88rem;
+}
+
+/* Video section */
+.video-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 2rem; margin-top: 3rem;
+}
+
+.video-card {
+  background: var(--green-dark); border-radius: var(--radius);
+  overflow: hidden; transition: var(--transition);
+}
+
+.video-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
+
+.video-thumb {
+  height: 200px; background: rgba(255,255,255,0.05);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 4rem; position: relative; cursor: pointer;
+}
+
+.play-btn {
+  position: absolute; width: 64px; height: 64px;
+  background: var(--gold); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.5rem; color: var(--green-dark);
+  box-shadow: 0 4px 20px rgba(201,168,76,0.5);
+  transition: var(--transition);
+}
+
+.video-card:hover .play-btn { transform: scale(1.15); }
+
+.video-info { padding: 1.25rem 1.5rem; }
+
+.video-info h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); margin-bottom: 0.25rem;
+}
+
+.video-info p { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+
+/* ============================
+   CART SIDEBAR
+   ============================ */
+.cart-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.5); z-index: 2000;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+  backdrop-filter: blur(4px);
+}
+
+.cart-overlay.open { opacity: 1; pointer-events: all; }
+
+.cart-sidebar {
+  position: fixed; top: 0; right: -480px;
+  width: 460px; height: 100vh; z-index: 2001;
+  background: var(--white); box-shadow: -8px 0 40px rgba(0,0,0,0.2);
+  display: flex; flex-direction: column;
+  transition: right 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.cart-sidebar.open { right: 0; }
+
+.cart-header {
+  background: var(--green-dark); padding: 1.5rem 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+
+.cart-header h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 1.3rem;
+}
+
+.cart-close {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: rgba(255,255,255,0.1); border: none;
+  color: var(--white); font-size: 1.2rem;
+  cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center;
+}
+
+.cart-close:hover { background: rgba(255,255,255,0.2); }
+
+.cart-items {
+  flex: 1; overflow-y: auto; padding: 1.5rem;
+}
+
+.cart-empty {
+  text-align: center; padding: 4rem 2rem;
+  font-family: 'Lora', serif; color: var(--text-muted);
+}
+
+.cart-empty-icon { font-size: 4rem; margin-bottom: 1rem; display: block; }
+
+.cart-item {
+  display: flex; gap: 1rem; padding: 1rem 0;
+  border-bottom: 1px solid rgba(0,0,0,0.07);
+  align-items: center;
+}
+
+.cart-item-img {
+  width: 60px; height: 60px; border-radius: 10px;
+  background: var(--cream); display: flex;
+  align-items: center; justify-content: center; font-size: 1.8rem;
+  flex-shrink: 0;
+}
+
+.cart-item-info { flex: 1; }
+
+.cart-item-name {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark); font-size: 0.95rem; margin-bottom: 0.25rem;
+}
+
+.cart-item-price { color: var(--gold); font-weight: 700; font-size: 0.95rem; }
+
+.cart-item-qty {
+  display: flex; align-items: center; gap: 8px; margin-top: 0.5rem;
+}
+
+.cart-qty-btn {
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--cream); border: 1px solid rgba(0,0,0,0.1);
+  cursor: pointer; font-size: 0.9rem; transition: var(--transition);
+}
+
+.cart-qty-btn:hover { background: var(--green-dark); color: var(--white); }
+
+.cart-item-remove {
+  background: none; border: none; cursor: pointer;
+  color: #e74c3c; font-size: 1.1rem; padding: 4px;
+  opacity: 0.6; transition: opacity 0.2s;
+}
+
+.cart-item-remove:hover { opacity: 1; }
+
+.cart-footer {
+  padding: 1.5rem; border-top: 1px solid rgba(0,0,0,0.08);
+  flex-shrink: 0; background: var(--cream);
+}
+
+.cart-total {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 1rem;
+}
+
+.cart-total-label {
+  font-family: 'Josefin Sans', sans-serif;
+  text-transform: uppercase; letter-spacing: 1.5px; font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.cart-total-price {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem; font-weight: 900; color: var(--green-dark);
+}
+
+.checkout-btn {
+  width: 100%; background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  color: var(--white); border: none; border-radius: 50px;
+  padding: 16px; font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer; transition: var(--transition);
+}
+
+.checkout-btn:hover { background: linear-gradient(135deg, var(--gold), var(--gold-light)); color: var(--green-dark); }
+
+/* ============================
+   CHECKOUT MODAL
+   ============================ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(0,0,0,0.6); backdrop-filter: blur(6px);
+  display: flex; align-items: center; justify-content: center;
+  padding: 1rem; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+
+.checkout-modal {
+  background: var(--white); border-radius: 24px;
+  width: 100%; max-width: 700px; max-height: 90vh;
+  overflow-y: auto; box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  transform: translateY(20px); transition: transform 0.3s ease;
+}
+
+.modal-overlay.open .checkout-modal { transform: translateY(0); }
+
+.checkout-modal-header {
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  padding: 2rem; border-radius: 24px 24px 0 0;
+  display: flex; align-items: center; justify-content: space-between;
+}
+
+.checkout-modal-header h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--white); font-size: 1.5rem;
+}
+
+.modal-close {
+  background: rgba(255,255,255,0.1); border: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  color: var(--white); font-size: 1.2rem; cursor: pointer;
+  transition: var(--transition); display: flex; align-items: center; justify-content: center;
+}
+
+.modal-close:hover { background: rgba(255,255,255,0.2); }
+
+.checkout-form { padding: 2rem; }
+
+.form-section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark); font-size: 1.1rem;
+  margin-bottom: 1.25rem; padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(201,168,76,0.3);
+  display: flex; align-items: center; gap: 8px;
+}
+
+.form-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem; margin-bottom: 1rem;
+}
+
+.form-row.full { grid-template-columns: 1fr; }
+
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+
+.form-group label {
+  font-size: 0.78rem; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--text-muted);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 12px 16px; border-radius: 10px;
+  border: 2px solid rgba(0,0,0,0.1);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.9rem; color: var(--text-dark);
+  transition: border-color 0.2s;
+  background: var(--white);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none; border-color: var(--green-mid);
+}
+
+.form-group textarea { resize: vertical; min-height: 80px; }
+
+.order-summary {
+  background: var(--cream); border-radius: 14px;
+  padding: 1.5rem; margin: 1.5rem 0;
+}
+
+.order-summary h4 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark); margin-bottom: 1rem;
+}
+
+.summary-item {
+  display: flex; justify-content: space-between;
+  padding: 6px 0; font-size: 0.9rem; color: var(--text-muted);
+  border-bottom: 1px dashed rgba(0,0,0,0.08);
+}
+
+.summary-item:last-child { border-bottom: none; }
+
+.summary-total {
+  display: flex; justify-content: space-between; align-items: center;
+  padding-top: 1rem; margin-top: 0.5rem;
+  border-top: 2px solid rgba(201,168,76,0.3);
+}
+
+.summary-total span:first-child {
+  font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.85rem;
+}
+
+.summary-total span:last-child {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 900; color: var(--green-dark);
+}
+
+.submit-order-btn {
+  width: 100%; background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--green-dark); border: none; border-radius: 50px;
+  padding: 18px; font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.9rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer; transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+
+.submit-order-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(201,168,76,0.4); }
+.submit-order-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ============================
+   SUCCESS MODAL
+   ============================ */
+.success-modal {
+  background: var(--white); border-radius: 24px;
+  padding: 3rem; text-align: center;
+  max-width: 480px; width: 100%;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.success-icon {
+  width: 90px; height: 90px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--green-light), var(--green-mid));
+  margin: 0 auto 1.5rem;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2.5rem;
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.success-modal h2 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark); font-size: 1.8rem; margin-bottom: 0.75rem;
+}
+
+.success-modal p {
+  font-family: 'Lora', serif;
+  color: var(--text-muted); line-height: 1.7;
+}
+
+.success-order-id {
+  background: var(--cream); border-radius: 10px;
+  padding: 1rem; margin: 1.5rem 0;
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.8rem; letter-spacing: 1px; color: var(--text-muted);
+}
+
+.success-order-id strong { color: var(--green-dark); font-size: 1rem; }
+
+/* ============================
+   CONTACT PAGE
+   ============================ */
+.contact-hero {
+  background: linear-gradient(135deg, var(--earth), var(--green-dark));
+  padding: 5rem 2rem 3rem; text-align: center;
+}
+
+.contact-hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  color: var(--white); font-weight: 900; margin-bottom: 0.75rem;
+}
+
+.contact-hero p {
+  font-family: 'Lora', serif;
+  color: rgba(255,255,255,0.8); font-style: italic;
+}
+
+.contact-section {
+  max-width: 1100px; margin: 0 auto; padding: 4rem 2rem;
+  display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start;
+}
+
+.contact-info { }
+
+.contact-info h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark); font-size: 1.6rem; margin-bottom: 1.5rem;
+}
+
+.contact-detail {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.contact-detail-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; flex-shrink: 0;
+}
+
+.contact-detail-text h4 {
+  color: var(--green-dark); font-size: 0.85rem; letter-spacing: 1.5px;
+  font-weight: 700; text-transform: uppercase; margin-bottom: 0.25rem;
+}
+
+.contact-detail-text p {
+  font-family: 'Lora', serif;
+  color: var(--text-muted); font-size: 0.95rem;
+}
+
+.contact-form-card {
+  background: var(--white); border-radius: 20px;
+  padding: 2.5rem; box-shadow: var(--shadow);
+}
+
+.contact-form-card h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-dark); font-size: 1.4rem; margin-bottom: 1.5rem;
+}
+
+.contact-submit-btn {
+  width: 100%; background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+  color: var(--white); border: none; border-radius: 50px;
+  padding: 14px; font-family: 'Josefin Sans', sans-serif;
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase; cursor: pointer; transition: var(--transition);
+}
+
+.contact-submit-btn:hover {
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--green-dark);
+}
+
+/* ============================
+   FOOTER
+   ============================ */
+footer {
+  background: var(--green-dark); color: var(--white);
+  padding: 4rem 2rem 2rem; position: relative;
+}
+
+.footer-inner {
+  max-width: 1300px; margin: 0 auto;
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem;
+  margin-bottom: 3rem;
+}
+
+.footer-brand {}
+
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem; font-weight: 900; color: var(--white);
+  margin-bottom: 1rem; display: block;
+}
+
+.footer-logo span { color: var(--gold); }
+
+.footer-tagline {
+  font-family: 'Lora', serif;
+  color: rgba(255,255,255,0.6); font-style: italic;
+  line-height: 1.7; font-size: 0.9rem; margin-bottom: 1.5rem;
+}
+
+.social-links { display: flex; gap: 10px; }
+
+.social-link {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white); text-decoration: none; font-size: 1rem;
+  transition: var(--transition); border: 1px solid rgba(255,255,255,0.1);
+}
+
+.social-link:hover { background: var(--gold); color: var(--green-dark); border-color: var(--gold); }
+
+.footer-col h4 {
+  font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold); margin-bottom: 1.25rem; font-weight: 700;
+}
+
+.footer-links { list-style: none; }
+
+.footer-links li { margin-bottom: 0.6rem; }
+
+.footer-links a {
+  color: rgba(255,255,255,0.65); text-decoration: none;
+  font-size: 0.88rem; transition: color 0.2s;
+}
+
+.footer-links a:hover { color: var(--gold-light); }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  padding-top: 2rem; display: flex; align-items: center;
+  justify-content: space-between; flex-wrap: gap;
+  max-width: 1300px; margin: 0 auto;
+}
+
+.footer-copy {
+  font-size: 0.8rem; color: rgba(255,255,255,0.4);
+}
+
+/* ============================
+   SCROLL TO TOP BUTTON
+   ============================ */
+#scrollTopBtn {
+  position: fixed; bottom: 2rem; right: 2rem;
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold), var(--gold-light));
+  color: var(--green-dark); border: none;
+  font-size: 1.4rem; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(201,168,76,0.5);
+  transition: var(--transition); z-index: 500;
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transform: translateY(20px);
+}
+
+#scrollTopBtn.visible {
+  opacity: 1; pointer-events: all; transform: translateY(0);
+}
+
+#scrollTopBtn:hover { transform: translateY(-4px) scale(1.1); }
+
+/* ============================
+   TOAST NOTIFICATION
+   ============================ */
+.toast {
+  position: fixed; bottom: 5rem; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--green-dark); color: var(--white);
+  padding: 14px 28px; border-radius: 50px;
+  font-size: 0.85rem; letter-spacing: 1px; z-index: 4000;
+  opacity: 0; transition: all 0.3s ease;
+  display: flex; align-items: center; gap: 10px;
+  box-shadow: var(--shadow); pointer-events: none;
+  border: 1px solid var(--gold);
+}
+
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ============================
+   DECORATIVE DIVIDERS
+   ============================ */
+.wave-divider {
+  overflow: hidden; line-height: 0;
+  background: var(--cream);
+}
+
+.wave-divider svg { display: block; }
+
+/* ============================
+   ANIMATIONS
+   ============================ */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-anim { animation: float 4s ease-in-out infinite; }
+
+/* ============================
+   RESPONSIVE
+   ============================ */
+@media (max-width: 1024px) {
+  .footer-inner { grid-template-columns: 1fr 1fr; }
+  .about-story { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-section { grid-template-columns: 1fr; gap: 2rem; }
+  .process-timeline::before { left: 40px; transform: none; }
+  .process-step { flex-direction: row !important; padding-left: 0; }
+  .step-content::before { display: none; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; flex-direction: column; position: absolute; top: 72px; left: 0; width: 100%; background: var(--green-dark); padding: 1rem 0; }
+  .nav-links.open { display: flex; }
+  .nav-links li { text-align: center; }
+  .hamburger { display: flex; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .cart-sidebar { width: 100%; right: -100%; }
+  .cart-sidebar.open { right: 0; }
+  .gallery-item:nth-child(5) { grid-column: span 1; }
+}
+
+@media (max-width: 480px) {
+  .slider-arrows { display: none; }
+  .products-grid { grid-template-columns: 1fr; }
+  .featured-grid { grid-template-columns: 1fr; }
+}
+
+/* ============================
+   HOME SECTION BACKGROUNDS
+   ============================ */
+.home-why { background: var(--white); padding: 6rem 0; }
+.home-why .section { padding: 0 2rem; }
+
+.home-featured { background: var(--cream); padding: 6rem 0; }
+.home-featured .section { padding: 0 2rem; }
+
+/* Page breadcrumb */
+.page-section-full { width: 100%; }
+
+/* Grain overlay effect */
+.grain-overlay::after {
+  content: ''; position: fixed; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.015; pointer-events: none; z-index: 9999;
+}
+
+/* Rice grain icon decoration */
+.rice-decoration {
+  position: absolute; opacity: 0.06;
+  font-size: 8rem; pointer-events: none;
+}
+</style>
+</head>
+<body class="grain-overlay">
+
+<!-- ============================
+     NAVBAR
+     ============================ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo" onclick="showPage('home'); return false;">
+      <div class="nav-logo-icon">🌾</div>
+      <div class="nav-logo-text">Yuva<span>Rithu</span></div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#" onclick="showPage('home'); return false;" class="active" data-page="home">Home</a></li>
+      <li><a href="#" onclick="showPage('about'); return false;" data-page="about">About Us</a></li>
+      <li><a href="#" onclick="showPage('process'); return false;" data-page="process">Grain to Grain</a></li>
+      <li><a href="#" onclick="showPage('products'); return false;" data-page="products">Our Products</a></li>
+      <li><a href="#" onclick="showPage('gallery'); return false;" data-page="gallery">Gallery</a></li>
+      <li><a href="#" onclick="showPage('contact'); return false;" data-page="contact">Contact</a></li>
+    </ul>
+    <div style="display:flex;align-items:center;gap:1rem;">
+      <button class="nav-cart-btn" onclick="openCart()">
+        🛒 Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ============================
+     HOME PAGE
+     ============================ -->
+<div id="page-home" class="page active">
+
+  <!-- Hero Slider -->
+  <div class="hero-slider" id="heroSlider">
+
+    <div class="slide active slide-1">
+      <svg class="slide-svg" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,300 Q180,200 360,280 Q540,360 720,250 Q900,140 1080,240 Q1260,340 1440,260 L1440,400 L0,400 Z" fill="rgba(255,255,255,0.08)"/>
+        <path d="M0,360 Q200,300 400,340 Q600,380 800,320 Q1000,260 1200,320 Q1350,360 1440,340 L1440,400 L0,400 Z" fill="rgba(255,255,255,0.05)"/>
+        <text x="100" y="100" font-size="60" fill="rgba(255,255,255,0.06)">🌾🌾🌾🌾🌾🌾🌾🌾🌾🌾🌾🌾</text>
+        <text x="50" y="180" font-size="50" fill="rgba(255,255,255,0.04)">🌿🌿🌿🌿🌿🌿🌿🌿🌿🌿🌿🌿🌿</text>
+      </svg>
+      <div class="slide-content">
+        <div class="slide-badge">🌾 Farm Fresh Since Generations</div>
+        <h1 class="slide-title">From Our Fields<br>To Your Table</h1>
+        <p class="slide-subtitle">Pure, organic rice grown with love in the heart of Telangana</p>
+        <div class="slide-cta">
+          <button class="btn-primary" onclick="showPage('products')">Shop Now</button>
+          <button class="btn-outline" onclick="showPage('about')">Our Story</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide slide-2">
+      <svg class="slide-svg" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,320 Q240,240 480,300 Q720,360 960,270 Q1200,180 1440,280 L1440,400 L0,400 Z" fill="rgba(255,255,255,0.06)"/>
+      </svg>
+      <div class="slide-content">
+        <div class="slide-badge">🌿 100% Organic Certified</div>
+        <h1 class="slide-title">No Chemicals.<br>Just Nature.</h1>
+        <p class="slide-subtitle">Traditional farming meets modern quality standards</p>
+        <div class="slide-cta">
+          <button class="btn-primary" onclick="showPage('process')">Our Process</button>
+          <button class="btn-outline" onclick="showPage('products')">Buy Rice</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide slide-3">
+      <svg class="slide-svg" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,280 Q360,180 720,260 Q1080,340 1440,240 L1440,400 L0,400 Z" fill="rgba(255,255,255,0.07)"/>
+      </svg>
+      <div class="slide-content">
+        <div class="slide-badge">🏆 Premium Sona Masoori</div>
+        <h1 class="slide-title">Handpicked<br>Perfection</h1>
+        <p class="slide-subtitle">Every grain selected for quality, nutrition & taste</p>
+        <div class="slide-cta">
+          <button class="btn-primary" onclick="showPage('products')">View Products</button>
+          <button class="btn-outline" onclick="showPage('gallery')">See Gallery</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide slide-4">
+      <svg class="slide-svg" viewBox="0 0 1440 400" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+        <path d="M0,300 Q300,220 600,280 Q900,340 1200,260 Q1350,220 1440,250 L1440,400 L0,400 Z" fill="rgba(255,255,255,0.06)"/>
+      </svg>
+      <div class="slide-content">
+        <div class="slide-badge">🚚 Direct Farm Delivery</div>
+        <h1 class="slide-title">Harvest Fresh.<br>Doorstep Delivered.</h1>
+        <p class="slide-subtitle">From our paddy fields directly to your kitchen</p>
+        <div class="slide-cta">
+          <button class="btn-primary" onclick="showPage('products')">Order Now</button>
+          <button class="btn-outline" onclick="showPage('contact')">Contact Us</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Controls -->
+    <div class="slider-arrows">
+      <button class="slider-arrow" onclick="prevSlide()">&#8592;</button>
+      <button class="slider-arrow" onclick="nextSlide()">&#8594;</button>
+    </div>
+    <div class="slider-controls" id="sliderDots"></div>
+    <div class="scroll-indicator">
+      <div class="scroll-indicator-line"></div>
+      <span>Scroll</span>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat-item">
+        <span class="stat-number" id="stat1">0</span>
+        <span class="stat-label">Acres Cultivated</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat2">0</span>
+        <span class="stat-label">Tonnes Harvested</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat3">0</span>
+        <span class="stat-label">Happy Families</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-number" id="stat4">0</span>
+        <span class="stat-label">Years of Farming</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Why Choose Us -->
+  <div class="home-why">
+    <div class="section">
+      <div style="text-align:center;max-width:700px;margin:0 auto 4rem;">
+        <span class="section-label">Why YuvaRithu</span>
+        <h2 class="section-title">The Difference Is In The Grain</h2>
+        <p class="section-desc" style="margin:0 auto;">We grow, process and deliver our rice with the same care a family gives to every meal. No middlemen. No compromise.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <span class="why-icon">🌿</span>
+          <h3>100% Organic</h3>
+          <p>Zero pesticides, zero chemicals. Our fields are nurtured with natural compost and traditional techniques passed through generations.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🌊</span>
+          <h3>Rainwater Harvested</h3>
+          <p>Our paddy fields rely on natural rainfall and traditional irrigation — conserving groundwater and preserving ecosystem balance.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🏅</span>
+          <h3>Premium Quality</h3>
+          <p>Each batch undergoes rigorous cleaning, grading and sorting to ensure only the finest grains reach your home.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">🚜</span>
+          <h3>Direct From Farm</h3>
+          <p>No middlemen. You buy directly from the farmer, getting fresher rice at fairer prices — a true farm-to-table experience.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">📦</span>
+          <h3>Eco Packaging</h3>
+          <p>Packed in biodegradable, moisture-proof bags that keep your rice fresh and minimize our environmental footprint.</p>
+        </div>
+        <div class="why-card">
+          <span class="why-icon">❤️</span>
+          <h3>With Love</h3>
+          <p>YuvaRithu is a family farm. Every bag of rice carries the pride, sweat and love of a farming family committed to nourishing yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured Products -->
+  <div class="home-featured">
+    <div class="section">
+      <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:3rem;">
+        <div>
+          <span class="section-label">Featured</span>
+          <h2 class="section-title" style="margin-bottom:0;">Our Bestsellers</h2>
+        </div>
+        <button class="btn-primary" onclick="showPage('products')" style="padding:12px 28px;">View All Products</button>
+      </div>
+      <div class="featured-grid" id="featuredGrid"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">Yuva<span>Rithu</span></span>
+        <p class="footer-tagline">Growing wholesome, organic rice with centuries of tradition and modern care. From our family farm in Telangana to your dinner table.</p>
+        <div class="social-links">
+          <a href="#" class="social-link">📘</a>
+          <a href="#" class="social-link">📸</a>
+          <a href="#" class="social-link">🐦</a>
+          <a href="#" class="social-link">▶️</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+          <li><a href="#" onclick="showPage('about');return false;">About Us</a></li>
+          <li><a href="#" onclick="showPage('process');return false;">Our Process</a></li>
+          <li><a href="#" onclick="showPage('products');return false;">Products</a></li>
+          <li><a href="#" onclick="showPage('gallery');return false;">Gallery</a></li>
+          <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Products</h4>
+        <ul class="footer-links">
+          <li><a href="#">Sona Masoori Rice</a></li>
+          <li><a href="#">Brown Rice</a></li>
+          <li><a href="#">Basmati Rice</a></li>
+          <li><a href="#">Red Rice</a></li>
+          <li><a href="#">Parboiled Rice</a></li>
+          <li><a href="#">Gift Hampers</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="#">📍 Telangana, India</a></li>
+          <li><a href="#">📞 +91 XXXXX XXXXX</a></li>
+          <li><a href="#">✉️ yuvarithu@gmail.com</a></li>
+          <li><a href="#">🕐 Mon–Sat: 9am–6pm</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 YuvaRithu. All rights reserved. Crafted with ❤️ in Telangana.</p>
+      <p class="footer-copy">Organic farming · Sustainable living · Pure nourishment</p>
+    </div>
+  </footer>
+</div>
+
+<!-- ============================
+     ABOUT PAGE
+     ============================ -->
+<div id="page-about" class="page">
+  <div class="about-hero">
+    <span class="section-label">Our Story</span>
+    <h1>Rooted in the Soil,<br>Growing for Tomorrow</h1>
+    <p>YuvaRithu is more than a farm. It's a legacy of love, patience, and deep respect for the earth that feeds us all.</p>
+  </div>
+
+  <div class="about-story">
+    <div class="about-image-block">
+      <div class="about-img-main float-anim">🌾</div>
+      <div class="about-img-badge">
+        <span>30+</span>
+        <span>Years</span>
+      </div>
+    </div>
+    <div>
+      <span class="section-label">Who We Are</span>
+      <h2 class="section-title">A Family Farm<br>With a Purpose</h2>
+      <p class="section-desc">YuvaRithu was founded on the belief that the earth, when treated with care, gives back in abundance. Our family has cultivated rice paddies in Telangana for over three decades, preserving traditional knowledge while embracing sustainable innovation.</p>
+      <p class="section-desc" style="margin-top:1rem;">The name <strong>"YuvaRithu"</strong> means "Young Farmer" — a tribute to the next generation of farming, one that marries age-old wisdom with a forward-looking vision for clean, organic food production.</p>
+      <div class="about-values">
+        <h4>Our Core Values</h4>
+        <ul class="value-list">
+          <li>Organic and chemical-free cultivation always</li>
+          <li>Respect for the land, water and community</li>
+          <li>Transparency from field to fork</li>
+          <li>Support for traditional farming heritage</li>
+          <li>Commitment to customer health and trust</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="background:var(--cream);padding:5rem 0;">
+    <div class="section" style="padding-top:0;padding-bottom:0;">
+      <div style="text-align:center;margin-bottom:3rem;">
+        <span class="section-label">Our People</span>
+        <h2 class="section-title">Meet the Farmers</h2>
+      </div>
+      <div class="team-grid">
+        <div class="team-card">
+          <div class="team-avatar">👨‍🌾</div>
+          <h3>Gurusekhar Yadavalli</h3>
+          <p>Founder & Head Farmer</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">👩‍🌾</div>
+          <h3>Lakshmi Yadavalli</h3>
+          <p>Harvest & Quality Lead</p>
+        </div>
+        <div class="team-card">
+          <div class="team-avatar">🧑‍🌾</div>
+          <h3>Our Farm Team</h3>
+          <p>Dedicated Field Workers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">Yuva<span>Rithu</span></span>
+        <p class="footer-tagline">Growing wholesome, organic rice with centuries of tradition and modern care.</p>
+      </div>
+      <div class="footer-col"><h4>Quick Links</h4><ul class="footer-links"><li><a href="#" onclick="showPage('home');return false;">Home</a></li><li><a href="#" onclick="showPage('products');return false;">Products</a></li><li><a href="#" onclick="showPage('contact');return false;">Contact</a></li></ul></div>
+      <div class="footer-col"><h4>Contact</h4><ul class="footer-links"><li><a href="#">📍 Telangana, India</a></li><li><a href="#">✉️ yuvarithu@gmail.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 YuvaRithu. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ============================
+     ORGANIC PROCESS PAGE — 20-STEP CARD SYSTEM
+     ============================ -->
+<div id="page-process" class="page">
+
+  <!-- Hero -->
+  <div class="process-hero">
+    <div class="process-hero-badge">🌾 Organic Journey</div>
+    <h1>From <span>Grain</span> to <span>Grain</span> —<br>The YuvaRithu Way</h1>
+    <p>Every grain of rice has travelled a beautiful, mindful journey of 20 careful steps. Walk with us through our entirely organic cultivation process — from the seed bank to your kitchen.</p>
+  </div>
+
+  <!-- Sticky Progress Strip -->
+  <div class="process-progress-strip">
+    <div class="process-progress-inner">
+      <div class="progress-label">Step <span id="pCur">1</span> of 20</div>
+      <div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
+      <div class="progress-label" id="pPhaseLbl" style="text-align:right;min-width:100px;color:var(--green-mid);">Foundation</div>
+    </div>
+  </div>
+
+  <!-- Step Number Chips -->
+  <div class="process-jump-wrap">
+    <div class="process-jump-inner" id="jumpChips"></div>
+  </div>
+
+  <!-- Card Stage -->
+  <div class="process-stage">
+    <div id="pCardsWrap"></div>
+
+    <!-- Prev / Next + dots -->
+    <div class="pc-footer" style="background:transparent;border:none;padding:0;margin-top:1.5rem;">
+      <button class="pc-nav-btn pc-nav-prev" id="pPrevBtn" onclick="pGo(-1)">&#8592; Previous</button>
+      <div class="pc-dots" id="pDots"></div>
+      <button class="pc-nav-btn pc-nav-next" id="pNextBtn" onclick="pGo(1)">Next &#8594;</button>
+    </div>
+
+    <p class="pc-kbd-hint" style="margin-top:1rem;">
+      Use <span class="kbd">←</span> <span class="kbd">→</span> arrow keys or click steps above to navigate
+    </p>
+
+    <!-- Overview -->
+    <div class="process-overview-toggle">
+      <button class="overview-btn" id="ovBtn" onclick="toggleOverview()">
+        <span id="ovBtnIcon">☰</span> All 20 Steps Overview
+      </button>
+      <div class="overview-grid" id="ovGrid"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span class="footer-logo">Yuva<span>Rithu</span></span>
+        <p class="footer-tagline">Organic farming · Zero waste · Pure nourishment.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigate</h4>
+        <ul class="footer-links">
+          <li><a href="#" onclick="showPage('home');return false;">Home</a></li>
+          <li><a href="#" onclick="showPage('products');return false;">Products</a></li>
+          <li><a href="#" onclick="showPage('gallery');return false;">Gallery</a></li>
+          <li><a href="#" onclick="showPage('contact');return false;">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul class="footer-links">
+          <li><a href="#">📍 Telangana, India</a></li>
+          <li><a href="#">✉️ yuvarithu@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 YuvaRithu. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ============================
+     PRODUCTS PAGE
+     ============================ -->
+<div id="page-products" class="page">
+  <div class="products-hero">
+    <span class="section-label" style="color:var(--gold-light);">Our Collection</span>
+    <h1>Organic Rice, Straight<br>from the Paddy</h1>
+    <p>Hand-selected varieties grown without chemicals — nutritious, fragrant and genuinely farm-fresh.</p>
+  </div>
+
+  <div class="products-section">
+    <div class="products-filter">
+      <button class="filter-btn active" onclick="filterProducts('all', this)">All Products</button>
+      <button class="filter-btn" onclick="filterProducts('white', this)">White Rice</button>
+      <button class="filter-btn" onclick="filterProducts('brown', this)">Brown Rice</button>
+      <button class="filter-btn" onclick="filterProducts('specialty', this)">Specialty</button>
+    </div>
+    <div class="products-grid" id="productsGrid"></div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="footer-logo">Yuva<span>Rithu</span></span><p class="footer-tagline">Organic farming · Sustainable living · Pure nourishment.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><ul class="footer-links"><li><a href="#" onclick="showPage('home');return false;">Home</a></li><li><a href="#" onclick="showPage('gallery');return false;">Gallery</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 YuvaRithu. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ============================
+     GALLERY PAGE
+     ============================ -->
+<div id="page-gallery" class="page">
+  <div class="gallery-hero">
+    <span class="section-label" style="color:var(--gold-light);">Visual Story</span>
+    <h1>Life on the Farm</h1>
+    <p>A journey through seasons, fields, harvests and hands that make YuvaRithu what it is.</p>
+  </div>
+
+  <div class="gallery-section">
+    <div class="gallery-tabs">
+      <button class="gallery-tab active" onclick="switchGalleryTab('photos', this)">📸 Photos</button>
+      <button class="gallery-tab" onclick="switchGalleryTab('videos', this)">🎥 Videos</button>
+    </div>
+
+    <!-- Photos -->
+    <div id="galleryPhotos">
+      <div class="gallery-grid" id="galleryGrid"></div>
+    </div>
+
+    <!-- Videos -->
+    <div id="galleryVideos" style="display:none;">
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="footer-logo">Yuva<span>Rithu</span></span><p class="footer-tagline">Organic farming · Sustainable living · Pure nourishment.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><ul class="footer-links"><li><a href="#" onclick="showPage('home');return false;">Home</a></li><li><a href="#" onclick="showPage('products');return false;">Products</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 YuvaRithu. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ============================
+     CONTACT PAGE
+     ============================ -->
+<div id="page-contact" class="page">
+  <div class="contact-hero">
+    <span class="section-label" style="color:var(--gold-light);">Get In Touch</span>
+    <h1>We'd Love to Hear<br>From You</h1>
+    <p>Questions, bulk orders, farm visits — reach out and we'll respond within 24 hours.</p>
+  </div>
+
+  <div class="contact-section">
+    <div class="contact-info">
+      <h3>Connect with<br>Your Farmer</h3>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📍</div>
+        <div class="contact-detail-text">
+          <h4>Farm Address</h4>
+          <p>YuvaRithu Organic Farm<br>Telangana, India</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">✉️</div>
+        <div class="contact-detail-text">
+          <h4>Email Us</h4>
+          <p>yadavalligurusekhar1994@gmail.com</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">📞</div>
+        <div class="contact-detail-text">
+          <h4>Call / WhatsApp</h4>
+          <p>+91 XXXXX XXXXX</p>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-detail-icon">🕐</div>
+        <div class="contact-detail-text">
+          <h4>Working Hours</h4>
+          <p>Monday – Saturday<br>9:00 AM – 6:00 PM IST</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form-card">
+      <h3>Send a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" id="cName" placeholder="Full Name">
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" id="cPhone" placeholder="+91 XXXXX XXXXX">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="cEmail" placeholder="your@email.com">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Subject</label>
+          <input type="text" id="cSubject" placeholder="Bulk order enquiry / General question...">
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="cMessage" rows="5" placeholder="Tell us how we can help you..."></textarea>
+        </div>
+      </div>
+      <button class="contact-submit-btn" onclick="submitContact()">Send Message 🌾</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand"><span class="footer-logo">Yuva<span>Rithu</span></span><p class="footer-tagline">Organic farming · Sustainable living · Pure nourishment.</p></div>
+      <div class="footer-col"><h4>Navigate</h4><ul class="footer-links"><li><a href="#" onclick="showPage('home');return false;">Home</a></li><li><a href="#" onclick="showPage('products');return false;">Products</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><p class="footer-copy">© 2025 YuvaRithu. All rights reserved.</p></div>
+  </footer>
+</div>
+
+<!-- ============================
+     CART SIDEBAR
+     ============================ -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h3>🛒 Your Cart</h3>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <span class="cart-empty-icon">🛒</span>
+      <p>Your cart is empty.<br>Add some fresh rice!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none;">
+    <div class="cart-total">
+      <span class="cart-total-label">Total Amount</span>
+      <span class="cart-total-price" id="cartTotalPrice">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="openCheckout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- ============================
+     CHECKOUT MODAL
+     ============================ -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="checkout-modal">
+    <div class="checkout-modal-header">
+      <h2>🌾 Complete Your Order</h2>
+      <button class="modal-close" onclick="closeCheckout()">✕</button>
+    </div>
+    <div class="checkout-form">
+
+      <p class="form-section-title">👤 Personal Details</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="oName" placeholder="Your full name" required>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number *</label>
+          <input type="tel" id="oPhone" placeholder="+91 XXXXX XXXXX" required>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="oEmail" placeholder="your@email.com" required>
+        </div>
+      </div>
+
+      <p class="form-section-title" style="margin-top:1.5rem;">📍 Delivery Address</p>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Street Address *</label>
+          <input type="text" id="oAddress" placeholder="House No, Street, Area" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>City *</label>
+          <input type="text" id="oCity" placeholder="City" required>
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <input type="text" id="oDistrict" placeholder="District">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>State *</label>
+          <select id="oState" required>
+            <option value="">Select State</option>
+            <option>Telangana</option>
+            <option>Andhra Pradesh</option>
+            <option>Karnataka</option>
+            <option>Tamil Nadu</option>
+            <option>Maharashtra</option>
+            <option>Kerala</option>
+            <option>Odisha</option>
+            <option>West Bengal</option>
+            <option>Gujarat</option>
+            <option>Rajasthan</option>
+            <option>Delhi</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>PIN Code *</label>
+          <input type="text" id="oPincode" placeholder="6-digit PIN" maxlength="6" required>
+        </div>
+      </div>
+      <div class="form-row full">
+        <div class="form-group">
+          <label>Landmark / Notes</label>
+          <input type="text" id="oLandmark" placeholder="Near temple, opposite school...">
+        </div>
+      </div>
+
+      <p class="form-section-title" style="margin-top:1.5rem;">💳 Payment Method</p>
+      <div class="form-row full">
+        <div class="form-group">
+          <select id="oPayment">
+            <option value="COD">Cash on Delivery (COD)</option>
+            <option value="UPI">UPI / PhonePe / GPay</option>
+            <option value="Bank Transfer">Bank Transfer (NEFT)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="order-summary" id="orderSummaryCheckout"></div>
+
+      <button class="submit-order-btn" id="submitOrderBtn" onclick="submitOrder()">
+        🌾 Place Order & Confirm
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal-overlay" id="successModal">
+  <div class="success-modal">
+    <div class="success-icon">✅</div>
+    <h2>Order Confirmed!</h2>
+    <p>Thank you for choosing YuvaRithu. Your organic rice is on its way from our farm to your home!</p>
+    <div class="success-order-id">
+      Order ID: <strong id="successOrderId">#YR000</strong>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-muted);">A confirmation email has been sent to your inbox. We'll contact you within 24 hours to confirm delivery date.</p>
+    <button class="btn-primary" style="margin-top:1.5rem;" onclick="closeSuccess()">Continue Shopping 🌾</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<!-- Scroll to Top -->
+<button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- ============================
+     JAVASCRIPT
+     ============================ -->
+<script>
+// ==============================
+// CONFIGURATION — UPDATE THIS!
+// ==============================
+const GOOGLE_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvEsMCRcshI3sSc47Qc9u2Zhhv9nUAKTx8FPmuYQJaQVX9I4GPSF7lxI0iCTZx5MbuGg/exec';
+// Replace above with your deployed Google Apps Script web app URL
+// See appscript.gs file included with this website for setup instructions
+
+// ==============================
+// DATA
+// ==============================
+const products = [
+  {
+    id: 1, name: 'Sona Masoori Rice', emoji: '🌾',
+    desc: 'Aromatic, lightweight and perfectly fluffy. The everyday favourite of South Indian kitchens.',
+    price: 85, weight: '1 kg', category: 'white',
+    bg: 'linear-gradient(135deg, #f5f0e8, #e8dcc0)',
+    badge: 'Bestseller'
+  },
+  {
+    id: 2, name: 'Brown Rice', emoji: '🟤',
+    desc: 'Bran-intact, high-fibre, nutty in flavour. Perfect for health-conscious families.',
+    price: 95, weight: '1 kg', category: 'brown',
+    bg: 'linear-gradient(135deg, #c8a96e, #8b6914)',
+    badge: 'Health Pick'
+  },
+  {
+    id: 3, name: 'Organic Basmati Rice', emoji: '✨',
+    desc: 'Long-grained, aromatic and delicate. Ideal for biryanis, pulaos and special occasions.',
+    price: 130, weight: '1 kg', category: 'white',
+    bg: 'linear-gradient(135deg, #fff8e8, #f0e0a0)',
+    badge: 'Premium'
+  },
+  {
+    id: 4, name: 'Red Rice', emoji: '🔴',
+    desc: 'Rich in antioxidants and iron. An ancient variety revived from our traditional seed bank.',
+    price: 110, weight: '1 kg', category: 'specialty',
+    bg: 'linear-gradient(135deg, #c0392b, #922b21)',
+    badge: 'Ancient Grain'
+  },
+  {
+    id: 5, name: 'Parboiled Rice (Ukda)', emoji: '⭐',
+    desc: 'Steam-parboiled to lock in nutrition. Preferred for idli, dosa and daily cooking.',
+    price: 80, weight: '1 kg', category: 'white',
+    bg: 'linear-gradient(135deg, #f9e8c0, #c8a060)',
+    badge: 'Traditional'
+  },
+  {
+    id: 6, name: 'Black Rice (Kavuni)', emoji: '🖤',
+    desc: 'Called the "Forbidden Rice" — incredibly rich in anthocyanins, minerals and protein.',
+    price: 160, weight: '500 g', category: 'specialty',
+    bg: 'linear-gradient(135deg, #2c2c54, #1a1a2e)',
+    badge: 'Superfood'
+  },
+  {
+    id: 7, name: 'Sona Masoori 5kg Pack', emoji: '🌾',
+    desc: 'Best value family pack. Same premium Sona Masoori quality in an economical size.',
+    price: 400, weight: '5 kg', category: 'white',
+    bg: 'linear-gradient(135deg, #e8f5e9, #a5d6a7)',
+    badge: 'Value Pack'
+  },
+  {
+    id: 8, name: 'Farm Gift Hamper', emoji: '🎁',
+    desc: '3 varieties of our finest organic rice beautifully packaged — perfect as a healthy gift.',
+    price: 350, weight: '3×500g', category: 'specialty',
+    bg: 'linear-gradient(135deg, #c9a84c, #8b6914)',
+    badge: 'Gift Set'
+  }
+];
+
+const galleryData = [
+  { emoji: '🌾', caption: 'Golden paddy fields at harvest time', bg: 'linear-gradient(135deg,#2d6a35,#4a8a4a)' },
+  { emoji: '🌱', caption: 'Young seedlings in the nursery bed', bg: 'linear-gradient(135deg,#1a5a20,#3a7a3a)' },
+  { emoji: '🚜', caption: 'Combine harvester at work', bg: 'linear-gradient(135deg,#8b5e3c,#c8a060)' },
+  { emoji: '👨‍🌾', caption: 'Hand transplanting seedlings with care', bg: 'linear-gradient(135deg,#2a5a10,#4a8a20)' },
+  { emoji: '🌊', caption: 'Flooded paddy fields reflecting the sky', bg: 'linear-gradient(135deg,#1a4a7a,#3a6a9a)' },
+  { emoji: '📦', caption: 'Freshly packed organic rice bags', bg: 'linear-gradient(135deg,#c9a84c,#8b6914)' },
+  { emoji: '🌿', caption: 'Organic compost application', bg: 'linear-gradient(135deg,#2d6a35,#1a3a1f)' },
+  { emoji: '☀️', caption: 'Sun-drying freshly milled rice', bg: 'linear-gradient(135deg,#c9a84c,#f0d080)' },
+  { emoji: '🌅', caption: 'Sunrise over the paddy fields', bg: 'linear-gradient(135deg,#c0392b,#f39c12)' }
+];
+
+const videoData = [
+  { emoji: '🌾', title: 'Harvest Season 2024', desc: 'Watch our combine harvester at work during peak harvest season.', yt: '' },
+  { emoji: '🌱', title: 'From Seed to Seedling', desc: 'A time-lapse of rice seeds germinating in our organic nursery.', yt: '' },
+  { emoji: '🚿', title: 'Jeevamrutha Preparation', desc: 'How we prepare our powerful organic bio-stimulant on the farm.', yt: '' },
+  { emoji: '📦', title: 'Packaging & Delivery', desc: 'See how we clean, grade and pack your rice with care.', yt: '' }
+];
+
+// ==============================
+// CART STATE
+// ==============================
+let cart = [];
+
+// ==============================
+// PAGE NAVIGATION
+// ==============================
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.classList.remove('active');
+    if (a.dataset.page === page) a.classList.add('active');
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeMenu();
+  if (page === 'products') renderProducts('all');
+  if (page === 'gallery') { renderGallery(); renderVideos(); }
+  if (page === 'home') { renderFeatured(); animateStats(); }
+}
+
+// ==============================
+// HAMBURGER MENU
+// ==============================
+function toggleMenu() {
+  document.getElementById('navLinks').classList.toggle('open');
+}
+function closeMenu() {
+  document.getElementById('navLinks').classList.remove('open');
+}
+
+// ==============================
+// HERO SLIDER
+// ==============================
+let slideIndex = 0;
+let slideInterval;
+const slides = document.querySelectorAll('.slide');
+
+function initSlider() {
+  const dots = document.getElementById('sliderDots');
+  slides.forEach((_, i) => {
+    const dot = document.createElement('div');
+    dot.className = 'slider-dot' + (i === 0 ? ' active' : '');
+    dot.onclick = () => goToSlide(i);
+    dots.appendChild(dot);
+  });
+  startAutoSlide();
+}
+
+function goToSlide(n) {
+  slides[slideIndex].classList.remove('active');
+  document.querySelectorAll('.slider-dot')[slideIndex].classList.remove('active');
+  slideIndex = (n + slides.length) % slides.length;
+  slides[slideIndex].classList.add('active');
+  document.querySelectorAll('.slider-dot')[slideIndex].classList.add('active');
+}
+
+function nextSlide() { goToSlide(slideIndex + 1); resetTimer(); }
+function prevSlide() { goToSlide(slideIndex - 1); resetTimer(); }
+
+function startAutoSlide() {
+  slideInterval = setInterval(() => goToSlide(slideIndex + 1), 5000);
+}
+
+function resetTimer() {
+  clearInterval(slideInterval);
+  startAutoSlide();
+}
+
+// ==============================
+// STATS COUNTER ANIMATION
+// ==============================
+function animateStats() {
+  const targets = [25, 80, 500, 30];
+  const ids = ['stat1', 'stat2', 'stat3', 'stat4'];
+  const suffixes = ['+', '+', '+', '+'];
+  ids.forEach((id, i) => {
+    let count = 0;
+    const el = document.getElementById(id);
+    if (!el) return;
+    const step = Math.ceil(targets[i] / 40);
+    const timer = setInterval(() => {
+      count = Math.min(count + step, targets[i]);
+      el.textContent = count + suffixes[i];
+      if (count >= targets[i]) clearInterval(timer);
+    }, 40);
+  });
+}
+
+// ==============================
+// RENDER FEATURED PRODUCTS (home)
+// ==============================
+function renderFeatured() {
+  const grid = document.getElementById('featuredGrid');
+  if (!grid) return;
+  const featured = products.slice(0, 3);
+  grid.innerHTML = featured.map(p => productCardHTML(p)).join('');
+}
+
+// ==============================
+// RENDER PRODUCTS PAGE
+// ==============================
+function renderProducts(filter) {
+  const grid = document.getElementById('productsGrid');
+  if (!grid) return;
+  const filtered = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map(p => productCardHTML(p)).join('');
+}
+
+function filterProducts(filter, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(filter);
+}
+
+function productCardHTML(p) {
+  const inCart = cart.find(i => i.id === p.id);
+  const qty = inCart ? inCart.qty : 1;
+  const isAdded = !!inCart;
+  return `
+  <div class="product-card" id="card-${p.id}">
+    <div class="product-img" style="background:${p.bg};">
+      ${p.emoji}
+      <div class="product-badge">${p.badge}</div>
+    </div>
+    <div class="product-info">
+      <h3 class="product-name">${p.name}</h3>
+      <p class="product-desc">${p.desc}</p>
+      <div class="product-meta">
+        <span class="product-price">₹${p.price} <span>/ ${p.weight}</span></span>
+        <span class="product-weight">${p.weight}</span>
+      </div>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(${p.id}, -1)">−</button>
+        <span class="qty-num" id="qty-${p.id}">${qty}</span>
+        <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
+        <span style="font-size:0.78rem;color:var(--text-muted);">qty</span>
+      </div>
+      <button class="add-to-cart-btn ${isAdded ? 'added' : ''}" id="atc-${p.id}" onclick="addToCart(${p.id})">
+        ${isAdded ? '✅ Added to Cart' : '🛒 Add to Cart'}
+      </button>
+    </div>
+  </div>`;
+}
+
+function changeQty(id, delta) {
+  const el = document.getElementById('qty-' + id);
+  if (!el) return;
+  let val = parseInt(el.textContent) + delta;
+  if (val < 1) val = 1;
+  el.textContent = val;
+  // If already in cart, update quantity
+  const item = cart.find(i => i.id === id);
+  if (item) { item.qty = val; updateCartUI(); }
+}
+
+function addToCart(id) {
+  const p = products.find(p => p.id === id);
+  if (!p) return;
+  const qtyEl = document.getElementById('qty-' + id);
+  const qty = qtyEl ? parseInt(qtyEl.textContent) : 1;
+  const existing = cart.find(i => i.id === id);
+  if (existing) {
+    existing.qty = qty;
+  } else {
+    cart.push({ ...p, qty });
+  }
+  updateCartUI();
+  showToast('🌾 ' + p.name + ' added to cart!');
+  const btn = document.getElementById('atc-' + id);
+  if (btn) { btn.textContent = '✅ Added to Cart'; btn.classList.add('added'); }
+}
+
+// ==============================
+// CART UI
+// ==============================
+function openCart() {
+  document.getElementById('cartOverlay').classList.add('open');
+  document.getElementById('cartSidebar').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  renderCartItems();
+}
+
+function closeCart() {
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.getElementById('cartSidebar').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderCartItems() {
+  const container = document.getElementById('cartItems');
+  const footer = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    container.innerHTML = `<div class="cart-empty"><span class="cart-empty-icon">🛒</span><p>Your cart is empty.<br>Add some fresh rice!</p></div>`;
+    footer.style.display = 'none';
+    return;
+  }
+  footer.style.display = 'block';
+  container.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <div class="cart-item-img" style="background:${item.bg};">${item.emoji}</div>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price} × ${item.qty} = ₹${item.price * item.qty}</div>
+        <div class="cart-item-qty">
+          <button class="cart-qty-btn" onclick="updateCartQty(${item.id}, -1)">−</button>
+          <span>${item.qty}</span>
+          <button class="cart-qty-btn" onclick="updateCartQty(${item.id}, 1)">+</button>
+        </div>
+      </div>
+      <button class="cart-item-remove" onclick="removeFromCart(${item.id})">🗑</button>
+    </div>
+  `).join('');
+  document.getElementById('cartTotalPrice').textContent = '₹' + getCartTotal();
+}
+
+function updateCartQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) { cart = cart.filter(i => i.id !== id); }
+  updateCartUI();
+  renderCartItems();
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+  renderCartItems();
+}
+
+function getCartTotal() {
+  return cart.reduce((t, i) => t + i.price * i.qty, 0);
+}
+
+function updateCartUI() {
+  const count = cart.reduce((t, i) => t + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  renderCartItems();
+}
+
+// ==============================
+// CHECKOUT
+// ==============================
+function openCheckout() {
+  closeCart();
+  renderOrderSummary();
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderOrderSummary() {
+  const div = document.getElementById('orderSummaryCheckout');
+  const items = cart.map(i => `<div class="summary-item"><span>${i.name} × ${i.qty}</span><span>₹${i.price * i.qty}</span></div>`).join('');
+  const shipping = getCartTotal() >= 500 ? 'FREE' : '₹50';
+  const shippingVal = getCartTotal() >= 500 ? 0 : 50;
+  div.innerHTML = `
+    <h4>Order Summary</h4>
+    ${items}
+    <div class="summary-item"><span>Subtotal</span><span>₹${getCartTotal()}</span></div>
+    <div class="summary-item"><span>Shipping</span><span>${shipping}</span></div>
+    <div class="summary-total">
+      <span>Total</span>
+      <span>₹${getCartTotal() + shippingVal}</span>
+    </div>
+  `;
+}
+
+async function submitOrder() {
+  const name = document.getElementById('oName').value.trim();
+  const phone = document.getElementById('oPhone').value.trim();
+  const email = document.getElementById('oEmail').value.trim();
+  const address = document.getElementById('oAddress').value.trim();
+  const city = document.getElementById('oCity').value.trim();
+  const district = document.getElementById('oDistrict').value.trim();
+  const state = document.getElementById('oState').value;
+  const pincode = document.getElementById('oPincode').value.trim();
+  const landmark = document.getElementById('oLandmark').value.trim();
+  const payment = document.getElementById('oPayment').value;
+
+  if (!name || !phone || !email || !address || !city || !state || !pincode) {
+    showToast('⚠️ Please fill all required fields!');
+    return;
+  }
+  if (!/^\d{6}$/.test(pincode)) {
+    showToast('⚠️ Please enter a valid 6-digit PIN code');
+    return;
+  }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    showToast('⚠️ Please enter a valid email address');
+    return;
+  }
+
+  const btn = document.getElementById('submitOrderBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ Placing your order...';
+
+  const orderId = 'YR' + Date.now().toString().slice(-6);
+  const shippingVal = getCartTotal() >= 500 ? 0 : 50;
+  const total = getCartTotal() + shippingVal;
+
+  const orderData = {
+    orderId,
+    name, phone, email, address, city, district, state, pincode, landmark, payment,
+    items: cart.map(i => `${i.name} (${i.weight}) × ${i.qty} = ₹${i.price * i.qty}`).join('\n'),
+    subtotal: getCartTotal(),
+    shipping: shippingVal,
+    total,
+    timestamp: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+  };
+
+  try {
+    if (GOOGLE_APPS_SCRIPT_URL !== 'YOUR_GOOGLE_APPS_SCRIPT_URL_HERE') {
+      await fetch(GOOGLE_APPS_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData)
+      });
+    }
+    // Success (mode no-cors means we can't read response, so assume success)
+    closeCheckout();
+    document.getElementById('successOrderId').textContent = '#' + orderId;
+    document.getElementById('successModal').classList.add('open');
+    cart = [];
+    updateCartUI();
+  } catch (e) {
+    showToast('❌ Network error. Please try again.');
+    btn.disabled = false;
+    btn.textContent = '🌾 Place Order & Confirm';
+  }
+}
+
+function closeSuccess() {
+  document.getElementById('successModal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ==============================
+// GALLERY
+// ==============================
+function renderGallery() {
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  grid.innerHTML = galleryData.map(g => `
+    <div class="gallery-item">
+      <div class="gallery-thumb" style="background:${g.bg};">
+        ${g.emoji}
+        <div class="gallery-overlay">
+          <div class="gallery-overlay-text">🔍 View Photo</div>
+        </div>
+      </div>
+      <div class="gallery-caption">${g.caption}</div>
+    </div>
+  `).join('');
+}
+
+function renderVideos() {
+  const grid = document.getElementById('videoGrid');
+  if (!grid) return;
+  grid.innerHTML = videoData.map(v => `
+    <div class="video-card">
+      <div class="video-thumb" style="background:linear-gradient(135deg,#1a3a1f,#2d6a35);">
+        ${v.emoji}
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="video-info">
+        <h4>${v.title}</h4>
+        <p>${v.desc}</p>
+        <p style="color:var(--gold);font-size:0.75rem;margin-top:0.5rem;letter-spacing:1px;">ADD YOUR YOUTUBE LINK IN CODE</p>
+      </div>
+    </div>
+  `).join('');
+}
+
+function switchGalleryTab(tab, btn) {
+  document.querySelectorAll('.gallery-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('galleryPhotos').style.display = tab === 'photos' ? 'block' : 'none';
+  document.getElementById('galleryVideos').style.display = tab === 'videos' ? 'block' : 'none';
+}
+
+// ==============================
+// CONTACT
+// ==============================
+function submitContact() {
+  const name = document.getElementById('cName').value.trim();
+  const email = document.getElementById('cEmail').value.trim();
+  const message = document.getElementById('cMessage').value.trim();
+  if (!name || !email || !message) { showToast('⚠️ Please fill all required fields'); return; }
+  showToast('✅ Message sent! We\'ll get back to you soon.');
+  document.getElementById('cName').value = '';
+  document.getElementById('cEmail').value = '';
+  document.getElementById('cPhone').value = '';
+  document.getElementById('cSubject').value = '';
+  document.getElementById('cMessage').value = '';
+}
+
+// ==============================
+// TOAST
+// ==============================
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 3000);
+}
+
+// ==============================
+// SCROLL TO TOP
+// ==============================
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('scrollTopBtn');
+  if (window.scrollY > 400) btn.classList.add('visible');
+  else btn.classList.remove('visible');
+});
+
+// ==============================
+// INIT
+// ==============================
+window.addEventListener('DOMContentLoaded', () => {
+  initSlider();
+  renderFeatured();
+  animateStats();
+  buildProcessPage();
+});
+
+// ==============================
+// PROCESS PAGE — 20-STEP CARDS
+// ==============================
+const processSteps = [
+  {
+    phase:'Foundation', title:'Seed Bank Selection & Variety Preservation',
+    emoji1:'🌱', emoji2:'🫙',
+    bg1:'linear-gradient(135deg,#1a3a1f,#2d6a35)',
+    bg2:'linear-gradient(135deg,#3B6D11,#639922)',
+    desc:'We begin at the root of everything: selecting the right seed. Traditional heirloom varieties like Sona Masoori, Red Rice and Kavuni are sourced from our own seed bank, preserved across generations. Each variety is tested for germination rate, drought tolerance and pest resistance before the season begins. Seeds carrying the memory of our land are the most resilient — they know this soil, this sky.',
+    tags:[{l:'Heirloom varieties',t:'green'},{l:'Seed bank preserved',t:'gold'}]
+  },
+  {
+    phase:'Foundation', title:'Beejamrutha — Sacred Seed Treatment',
+    emoji1:'🪣', emoji2:'🌿',
+    bg1:'linear-gradient(135deg,#085041,#1D9E75)',
+    bg2:'linear-gradient(135deg,#0F6E56,#3B8C5A)',
+    desc:'Selected seeds are soaked for 24 hours in Beejamrutha — a potent traditional solution brewed from cow dung, cow urine, lime, soil and water. This primes seeds with beneficial microbes, creating a protective biofilm around each grain. Germination rates improve dramatically and seedlings emerge stronger, with natural immunity against soil-borne pathogens right from their very first day.',
+    tags:[{l:'Zero chemicals',t:'green'},{l:'Cow-dung biofilm',t:'gold'},{l:'24hr soak',t:'earth'}]
+  },
+  {
+    phase:'Nursery', title:'Nursery Bed Preparation & Sowing',
+    emoji1:'🌾', emoji2:'🌱',
+    bg1:'linear-gradient(135deg,#27500A,#3B6D11)',
+    bg2:'linear-gradient(135deg,#639922,#97C459)',
+    desc:'Raised nursery beds are prepared with enriched organic compost, river sand and aged manure to create a light, porous growing medium. Treated seeds are broadcast evenly and covered with paddy straw mulch to retain moisture and regulate temperature. The nursery is watered gently twice daily. Over 21–25 days, seedlings grow to transplant-ready height of 20–25 cm with strong white roots.',
+    tags:[{l:'21-day nursery',t:'green'},{l:'Straw mulch cover',t:'gold'},{l:'Organic compost',t:'earth'}]
+  },
+  {
+    phase:'Land Prep', title:'Main Field Land Preparation & Puddling',
+    emoji1:'🚜', emoji2:'🌊',
+    bg1:'linear-gradient(135deg,#4a3020,#8b5e3c)',
+    bg2:'linear-gradient(135deg,#185FA5,#378ADD)',
+    desc:'The main paddy field is ploughed two to three times — a deep primary plough to break the hard pan, cross-ploughing for fine tilth, and finally puddling after flooding to create an impermeable base layer that holds water. Drainage channels and bunds are carefully repaired. The field is levelled with a plank float to ensure uniform water distribution across every square metre of the paddy.',
+    tags:[{l:'Deep ploughing 3x',t:'earth'},{l:'Puddled base',t:'gold'},{l:'Level field',t:'green'}]
+  },
+  {
+    phase:'Soil Life', title:'Jeevamrutha — Awakening a Billion Microbes',
+    emoji1:'🐄', emoji2:'💧',
+    bg1:'linear-gradient(135deg,#633806,#BA7517)',
+    bg2:'linear-gradient(135deg,#854F0B,#EF9F27)',
+    desc:'Before transplanting, we drench the field with Jeevamrutha — a fermented liquid biostimulant brewed from cow dung, cow urine, jaggery, chickpea flour and soil from beneath a peepal tree. This delivers hundreds of millions of beneficial bacteria, fungi and actinomycetes per millilitre directly into the root zone. Microbial populations multiply 10–100× within days, naturally unlocking every nutrient cycle in the soil.',
+    tags:[{l:'Jeevamrutha brew',t:'gold'},{l:'100× microbial boost',t:'green'},{l:'Zero synthetic input',t:'earth'}]
+  },
+  {
+    phase:'Planting', title:'SRI Transplanting — One Plant, One Space',
+    emoji1:'👐', emoji2:'🌾',
+    bg1:'linear-gradient(135deg,#1a3a1f,#2d6a35)',
+    bg2:'linear-gradient(135deg,#2d6a35,#4caf50)',
+    desc:'Seedlings are transplanted using the System of Rice Intensification (SRI). Young 21-day seedlings are planted individually — one seedling per hill — with generous 25×25 cm spacing. This gives each plant unrestricted access to sunlight, water and nutrients. Wider spacing dramatically increases tillering, root depth and grain count per panicle. SRI plants produce 30–50% more yield on the same land.',
+    tags:[{l:'SRI method',t:'green'},{l:'Single seedling/hill',t:'gold'},{l:'+40% yield',t:'earth'}]
+  },
+  {
+    phase:'Water', title:'Alternate Wetting & Drying — Water Intelligence',
+    emoji1:'💧', emoji2:'🌊',
+    bg1:'linear-gradient(135deg,#0C447C,#185FA5)',
+    bg2:'linear-gradient(135deg,#185FA5,#378ADD)',
+    desc:'We follow Alternate Wetting and Drying (AWD): flooding the field to 5 cm then allowing it to dry until the water table drops 15 cm below soil surface before re-flooding. This rhythm strengthens roots by forcing deeper growth, reduces methane emissions by 30–48%, cuts water use by 35%, and produces higher sugar concentrations in grains — delivering better aroma, taste and nutritional density.',
+    tags:[{l:'AWD technique',t:'gold'},{l:'35% water saved',t:'green'},{l:'-48% methane',t:'earth'}]
+  },
+  {
+    phase:'Weeding', title:'Cono-Weeder Aeration & Organic Weeding',
+    emoji1:'🌿', emoji2:'🛠',
+    bg1:'linear-gradient(135deg,#27500A,#3B6D11)',
+    bg2:'linear-gradient(135deg,#4B1528,#993556)',
+    desc:'Weeds compete fiercely with young rice plants. We use a cono-weeder — a manual rotating tool pushed between rows — to uproot weeds while simultaneously aerating and mixing the topsoil. Aeration releases trapped methane and stimulates microbial nitrogen fixation. Weeding is done twice at 15 and 30 days after transplanting, covering every row systematically on both axes of the SRI grid.',
+    tags:[{l:'Cono-weeder',t:'gold'},{l:'Soil aeration',t:'green'},{l:'Zero herbicide',t:'earth'}]
+  },
+  {
+    phase:'Nutrition', title:'Vermicompost & Green Manure Top-Dressing',
+    emoji1:'🪱', emoji2:'🌿',
+    bg1:'linear-gradient(135deg,#173404,#27500A)',
+    bg2:'linear-gradient(135deg,#27500A,#3B6D11)',
+    desc:'At 30 and 45 days after transplanting we top-dress the field with vermicompost (2 tonnes/acre) to supply slow-release nitrogen, phosphorus and potassium. Between seasons, green manures — Dhaincha (Sesbania) or Sunn Hemp — are grown and ploughed in, adding up to 100 kg of biologically fixed nitrogen per acre and substantially improving soil organic matter year over year.',
+    tags:[{l:'2 tonne vermicompost',t:'green'},{l:'Green manure',t:'gold'},{l:'100kg N fixed/acre',t:'earth'}]
+  },
+  {
+    phase:'Boost', title:'Panchagavya Foliar Spray — Five Sacred Inputs',
+    emoji1:'🥛', emoji2:'🌾',
+    bg1:'linear-gradient(135deg,#633806,#BA7517)',
+    bg2:'linear-gradient(135deg,#8B6914,#c9a84c)',
+    desc:'Panchagavya is a fermented blend of five cow-derived inputs — milk, curd, ghee, cow dung and cow urine — enhanced with ripe banana, tender coconut water, sugarcane juice and palm jaggery. Sprayed at 3% dilution every 15 days, it supplies amino acids, natural plant growth hormones, vitamins B and C, and beneficial microbes directly through leaf stomata, visibly deepening leaf colour and boosting grain weight.',
+    tags:[{l:'5-input Panchagavya',t:'gold'},{l:'Foliar feeding',t:'green'},{l:'Every 15 days',t:'earth'}]
+  },
+  {
+    phase:'Protection', title:'Organic Pest Monitoring & Threshold Decisions',
+    emoji1:'🔍', emoji2:'🐦',
+    bg1:'linear-gradient(135deg,#0C447C,#185FA5)',
+    bg2:'linear-gradient(135deg,#185FA5,#5DCAA5)',
+    desc:'We walk every field block every three days during the vegetative phase, counting pest populations and looking for disease symptoms. Economic Threshold Levels guide decisions — sprays are only applied if pest counts genuinely threaten yield. Pheromone traps for stem borers and yellow sticky traps for hoppers provide early warning. Birds, dragonflies, spiders and frogs are welcomed as natural pest regulators.',
+    tags:[{l:'ETL monitoring',t:'gold'},{l:'Zero spray default',t:'green'},{l:'Natural predators',t:'earth'}]
+  },
+  {
+    phase:'Protection', title:'Neem, Botanical & Border Crop Bio-Defence',
+    emoji1:'🌿', emoji2:'🌻',
+    bg1:'linear-gradient(135deg,#27500A,#3B6D11)',
+    bg2:'linear-gradient(135deg,#639922,#97C459)',
+    desc:'When pest pressure crosses threshold, we respond with botanical solutions: Neem oil (3%) + soap emulsion for sucking pests; Neemastra — fermented neem leaf extract — for leaf folders; Agniastra made from tobacco, neem, garlic and chilli for caterpillars. Border crops of marigold, sunflower and lemongrass attract beneficial insects and confuse pest host-finding through volatile organic compound barriers.',
+    tags:[{l:'Neem oil spray',t:'green'},{l:'Agniastra',t:'gold'},{l:'Border trap crops',t:'earth'}]
+  },
+  {
+    phase:'Flowering', title:'Panicle Initiation — The Critical Flowering Window',
+    emoji1:'🌸', emoji2:'🌾',
+    bg1:'linear-gradient(135deg,#1a3a1f,#2d6a35)',
+    bg2:'linear-gradient(135deg,#2d6a35,#4caf50)',
+    desc:'Around 60–70 days after transplanting, the rice plant enters reproductive mode. Panicle initiation — marked by the swelling of the leaf sheath — is the most nutrient-sensitive phase of the entire crop cycle. We apply a final Jeevamrutha drench and a Panchagavya spray timed precisely to pre-flowering. Any water stress during this critical 10-day window directly reduces grain-set percentage and final yield.',
+    tags:[{l:'Critical 10-day phase',t:'gold'},{l:'Daily water watch',t:'green'},{l:'Grain-set protection',t:'earth'}]
+  },
+  {
+    phase:'Grain Fill', title:'Grain Filling — Building Weight & Aroma',
+    emoji1:'🌾', emoji2:'✨',
+    bg1:'linear-gradient(135deg,#8B6914,#c9a84c)',
+    bg2:'linear-gradient(135deg,#c9a84c,#f0d080)',
+    desc:'After pollination, grains fill over 25–35 days. We apply a dilute potassium-rich Jeevamrutha foliar spray at milky grain stage to maximise grain weight and starch density. Fields are slowly drained at 80–85% grain maturity to allow stalks to dry slowly — field drying lowers post-harvest moisture and improves milling quality significantly. Premature drainage causes chalky grains; delayed drainage causes lodging losses.',
+    tags:[{l:'30-day fill period',t:'gold'},{l:'Potassium boost',t:'green'},{l:'Slow field drain',t:'earth'}]
+  },
+  {
+    phase:'Harvest', title:'Harvest Timing — Reading the Golden Signal',
+    emoji1:'📊', emoji2:'🌾',
+    bg1:'linear-gradient(135deg,#2d6a35,#4caf50)',
+    bg2:'linear-gradient(135deg,#c8a060,#8B6914)',
+    desc:'Harvest time is determined by three precise signals: golden yellow colour of 80–85% of grains, moisture content of 20–25% (tested with a portable moisture meter), and the crunching sound when biting a grain. Harvesting too early gives green unfilled grains; too late causes shattering losses and stale aroma. We target a precise 5-day harvest window at peak flavour and maximum nutrition density.',
+    tags:[{l:'5-day harvest window',t:'gold'},{l:'Moisture meter check',t:'green'},{l:'Bite grain test',t:'earth'}]
+  },
+  {
+    phase:'Harvest', title:'Harvesting — Sickle Meets Combine',
+    emoji1:'🚜', emoji2:'🌾',
+    bg1:'linear-gradient(135deg,#4a3020,#8b5e3c)',
+    bg2:'linear-gradient(135deg,#8b5e3c,#c8a060)',
+    desc:'Border rows and irregular corners are harvested by hand with traditional sickles, preserving plant root zones for potential ratoon cropping. The main field is harvested using a combine harvester that cuts, threshes and separates grain from straw in a single efficient pass. We harvest exclusively in clear dry weather to prevent moisture uptake. Combine-harvested grain is immediately collected in moisture-proof gunny bags.',
+    tags:[{l:'Hand + combine',t:'gold'},{l:'Dry weather only',t:'green'},{l:'Ratoon preserved',t:'earth'}]
+  },
+  {
+    phase:'Post-Harvest', title:'Sun-Drying & Precision Moisture Reduction',
+    emoji1:'☀️', emoji2:'🌡',
+    bg1:'linear-gradient(135deg,#BA7517,#EF9F27)',
+    bg2:'linear-gradient(135deg,#EF9F27,#FAC775)',
+    desc:'Freshly harvested paddy at 20–25% moisture is spread on clean raised drying platforms — never bare ground — and sun-dried for 2–3 days, turning every few hours for even drying. Target moisture is 14% (wet basis) for safe long-term storage. Overdrying below 12% causes brittleness and milling breakage; under-drying above 14% triggers mould and mycotoxin risk. Every batch is tested with a calibrated digital moisture meter.',
+    tags:[{l:'14% moisture target',t:'gold'},{l:'Digital meter tested',t:'green'},{l:'Raised platforms',t:'earth'}]
+  },
+  {
+    phase:'Milling', title:'Multi-Stage Milling, Grading & Colour Sorting',
+    emoji1:'⚙️', emoji2:'✨',
+    bg1:'linear-gradient(135deg,#3C3489,#534AB7)',
+    bg2:'linear-gradient(135deg,#534AB7,#7F77DD)',
+    desc:'Paddy passes through our clean rice mill in stages: de-stoning removes earth and grit; dehusking removes the outer husk to produce brown rice; whitening/polishing removes bran layers to produce white rice; optical colour sorting rejects discoloured or broken grains. Multiple sieve grades separate head rice, half-broken and brokens. Only premium unbroken whole grains are selected for the YuvaRithu label.',
+    tags:[{l:'Optical colour sort',t:'gold'},{l:'4-stage mill',t:'green'},{l:'Zero brokens sold',t:'earth'}]
+  },
+  {
+    phase:'QC & Pack', title:'Quality Testing, Cook Test & Eco Packaging',
+    emoji1:'📦', emoji2:'✅',
+    bg1:'linear-gradient(135deg,#1a3a1f,#2d6a35)',
+    bg2:'linear-gradient(135deg,#2d6a35,#4caf50)',
+    desc:'Final rice passes a visual quality inspection and a cook test — we cook a sample from every batch and evaluate aroma, elongation, texture and taste. Only batches that meet all five parameters are released. Rice is packed in moisture-resistant, food-grade, biodegradable bags that are heat-sealed airtight. Each bag carries batch number, harvest date, variety name, net weight and GPS farm origin code.',
+    tags:[{l:'Cook test every batch',t:'green'},{l:'5-point QC check',t:'gold'},{l:'Batch traceable',t:'earth'}]
+  },
+  {
+    phase:'Cycle Closes', title:'Residue Return — Grain to Grain, Season to Season',
+    emoji1:'♻️', emoji2:'🌱',
+    bg1:'linear-gradient(135deg,#173404,#27500A)',
+    bg2:'linear-gradient(135deg,#27500A,#3B6D11)',
+    desc:'The cycle closes with zero waste. Paddy straw is returned to the field as mulch or composted for the next season. Rice husk becomes bio-char soil amendment, improving water retention and sequestering carbon in the soil. Seeds from the best-performing plants are saved for the next season\'s seed bank — preserving genetic diversity. The same land, the same family, the same love — grain to grain, forever.',
+    tags:[{l:'Zero agricultural waste',t:'green'},{l:'Bio-char carbon fix',t:'gold'},{l:'Seed saving',t:'earth'}]
+  }
+];
+
+let pCur = 0;
+let pOverviewOpen = false;
+
+function buildProcessPage() {
+  const wrap = document.getElementById('pCardsWrap');
+  const chips = document.getElementById('jumpChips');
+  const dots = document.getElementById('pDots');
+  const ovGrid = document.getElementById('ovGrid');
+  if (!wrap) return;
+
+  // Render cards
+  wrap.innerHTML = processSteps.map((s, i) => `
+    <div class="pstep-card ${i===0?'pc-active':''}" id="pcard${i}">
+      <div class="pc-header">
+        <div class="pc-header-left">
+          <div class="pc-step-orb">
+            <div class="pc-step-num">${String(i+1).padStart(2,'0')}</div>
+            <div class="pc-step-of">of 20</div>
+          </div>
+          <div class="pc-title-group">
+            <div class="pc-phase">${s.phase}</div>
+            <div class="pc-title">${s.title}</div>
+          </div>
+        </div>
+      </div>
+      <div class="pc-body">
+        <div class="pc-img-bl">
+          <div class="pc-img-fill" style="background:${s.bg2};">${s.emoji2}</div>
+        </div>
+        <div class="pc-text-area">
+          <p class="pc-desc">${s.desc}</p>
+        </div>
+        <div class="pc-tags-row">
+          ${s.tags.map(t=>`<span class="pc-tag pc-tag-${t.t}">${t.l}</span>`).join('')}
+        </div>
+        <div class="pc-img-tr">
+          <div class="pc-img-fill" style="background:${s.bg1};">${s.emoji1}</div>
+        </div>
+      </div>
+    </div>
+  `).join('');
+
+  // Jump chips
+  chips.innerHTML = processSteps.map((_,i) =>
+    `<div class="jump-chip ${i===0?'pj-active':''}" id="jchip${i}" onclick="pJump(${i})">${i+1}</div>`
+  ).join('');
+
+  // Dots (only first 20, shown as mini indicators)
+  dots.innerHTML = processSteps.map((_,i) =>
+    `<div class="pc-dot ${i===0?'pd-active':''}" id="pdot${i}" onclick="pJump(${i})"></div>`
+  ).join('');
+
+  // Overview grid
+  ovGrid.innerHTML = processSteps.map((s,i) => `
+    <div class="ov-tile ${i===0?'ot-active':''}" id="ovt${i}" onclick="pJump(${i})">
+      <div class="ov-num">${i+1}</div>
+      <div>
+        <div style="font-size:0.7rem;color:inherit;opacity:0.7;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;">${s.phase}</div>
+        <div class="ov-name">${s.title}</div>
+      </div>
+    </div>
+  `).join('');
+
+  pUpdateUI();
+
+  // Keyboard nav
+  document.addEventListener('keydown', (e) => {
+    const activePage = document.querySelector('.page.active');
+    if (!activePage || activePage.id !== 'page-process') return;
+    if (e.key === 'ArrowRight') pGo(1);
+    if (e.key === 'ArrowLeft') pGo(-1);
+  });
+}
+
+function pUpdateUI() {
+  // Cards
+  document.querySelectorAll('.pstep-card').forEach((c,i) => c.classList.toggle('pc-active', i===pCur));
+  // Chips
+  document.querySelectorAll('.jump-chip').forEach((c,i) => {
+    c.classList.toggle('pj-active', i===pCur);
+    c.classList.toggle('pj-done', i<pCur);
+  });
+  // Dots
+  document.querySelectorAll('.pc-dot').forEach((d,i) => {
+    d.classList.toggle('pd-active', i===pCur);
+    d.classList.toggle('pd-done', i<pCur);
+  });
+  // Overview tiles
+  document.querySelectorAll('.ov-tile').forEach((t,i) => {
+    t.classList.toggle('ot-active', i===pCur);
+    t.classList.toggle('ot-done', i<pCur);
+  });
+  // Progress
+  const fill = document.getElementById('pFill');
+  if (fill) fill.style.width = Math.round(((pCur+1)/20)*100)+'%';
+  const cur = document.getElementById('pCur');
+  if (cur) cur.textContent = pCur+1;
+  const phase = document.getElementById('pPhaseLbl');
+  if (phase) phase.textContent = processSteps[pCur].phase;
+  // Buttons
+  const prev = document.getElementById('pPrevBtn');
+  const next = document.getElementById('pNextBtn');
+  if (prev) prev.disabled = pCur===0;
+  if (next) next.disabled = pCur===19;
+  if (next) next.textContent = pCur===19 ? '✅ Complete!' : 'Next →';
+  // Scroll chip into view
+  const chip = document.getElementById('jchip'+pCur);
+  if (chip) chip.scrollIntoView({behavior:'smooth', block:'nearest', inline:'center'});
+}
+
+function pGo(delta) {
+  pCur = Math.max(0, Math.min(19, pCur+delta));
+  pUpdateUI();
+  document.getElementById('page-process').scrollTo && document.getElementById('page-process').scrollTo(0,0);
+  const strip = document.querySelector('.process-progress-strip');
+  if (strip) strip.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function pJump(i) {
+  pCur = i;
+  pUpdateUI();
+  const strip = document.querySelector('.process-progress-strip');
+  if (strip) strip.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+function toggleOverview() {
+  pOverviewOpen = !pOverviewOpen;
+  document.getElementById('ovGrid').classList.toggle('ov-open', pOverviewOpen);
+  document.getElementById('ovBtnIcon').textContent = pOverviewOpen ? '✕' : '☰';
+  document.querySelector('.overview-btn').childNodes[1].textContent = pOverviewOpen ? ' Hide Overview' : ' All 20 Steps Overview';
+}
+</script>
+</body>
+</html>
